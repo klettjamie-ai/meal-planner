@@ -1,15 +1,15 @@
 {
  "version": 1,
- "updated": "2026-11-20T17:20:36Z",
+ "updated": "2026-11-27T17:20:44Z",
  "stores": {
   "heb-austin": {
    "name": "H-E-B Mueller",
-   "city": "Austin, TX",
-   "validFrom": "2026-11-18",
-   "validTo": "2026-11-26",
-   "items": 7,
-   "updated": "2026-11-20T17:20:36Z",
-   "source": "https://backflipp.wishabi.com/flipp/flyers/8226921?locale=en-us",
+   "city": "",
+   "validFrom": "2026-11-27",
+   "validTo": "2026-12-01",
+   "items": 6,
+   "updated": "2026-11-27T17:20:44Z",
+   "source": "https://backflipp.wishabi.com/flipp/flyers/8234392?locale=en-us",
    "file": "heb-austin.json"
   },
   "superking-culvercity": {

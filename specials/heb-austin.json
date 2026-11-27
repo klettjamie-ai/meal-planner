@@ -1,13 +1,30 @@
 {
  "store": "heb-austin",
  "name": "H-E-B Mueller",
- "city": "Austin, TX",
- "validFrom": "2026-11-18",
- "validTo": "2026-11-26",
- "source": "https://backflipp.wishabi.com/flipp/flyers/8226921?locale=en-us",
- "fetched": "2026-11-20",
- "updated": "2026-11-20T17:20:36Z",
+ "city": "",
+ "validFrom": "2026-11-27",
+ "validTo": "2026-12-01",
+ "source": "https://backflipp.wishabi.com/flipp/flyers/8234392?locale=en-us",
+ "fetched": "2026-11-27",
+ "updated": "2026-11-27T17:20:44Z",
  "items": [
+  {
+   "name": "Pork Baby Back Ribs or St. Louis Style Pork Spareribs",
+   "price": "$2.77 lb",
+   "sec": "M",
+   "kw": [
+    "ribs",
+    "pork ribs"
+   ]
+  },
+  {
+   "name": "Texas Catfish Fillets",
+   "price": "$6.97 lb",
+   "sec": "M",
+   "kw": [
+    "catfish"
+   ]
+  },
   {
    "name": "Jumbo Raw White Shrimp",
    "price": "$6.97 lb",
@@ -17,54 +34,29 @@
    ]
   },
   {
-   "name": "Boston Butt Pork Roast",
-   "price": "$1.47 lb",
+   "name": "Hill Country Fare Bar-B-Q Seasoned Chicken Leg Quarters, or Drumsticks",
+   "price": "$0.99 lb",
    "sec": "M",
    "kw": [
-    "pork shoulder",
-    "pork butt"
+    "chicken drumstick",
+    "chicken leg"
    ]
   },
   {
-   "name": "FRESH! H-E-B Beef Shoulder Roast",
-   "price": "$5.99 lb",
-   "sec": "M",
-   "kw": [
-    "beef shoulder",
-    "chuck"
-   ]
-  },
-  {
-   "name": "RiverSide Grade A Young Turkey",
-   "price": "$0.77 lb",
-   "sec": "M",
-   "kw": [
-    "turkey"
-   ]
-  },
-  {
-   "name": "Sweet Potatoes",
-   "price": "$1.00 lb",
+   "name": "Guillermo's Hot Salsa, 14 oz., or JUMBO Avocados",
+   "price": "$1.97",
    "sec": "P",
    "kw": [
-    "sweet potato"
+    "avocado"
    ]
   },
   {
-   "name": "Red Bell Peppers or Sweet Onions",
-   "price": "$0.97 lb",
+   "name": "H-E-B Mini Seedless Cucumbers, 16 oz., or H-E-B Fresh Baby Carrots",
+   "price": "$1.47",
    "sec": "P",
    "kw": [
-    "bell pepper",
-    "onion"
-   ]
-  },
-  {
-   "name": "H-E-B Premium Red Grapes",
-   "price": "$1.97 lb",
-   "sec": "P",
-   "kw": [
-    "grape"
+    "cucumber",
+    "baby carrot"
    ]
   }
  ]
