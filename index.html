@@ -2560,6 +2560,9 @@ async function runNear(pre, at, after) {
       loc = { ...at, ...g };
     }
     const r = await storesNear(loc, at.radii ? { radii: at.radii } : {});
+    if (at.radii && NEAR && NEAR.stores && NEAR.stores.length) {
+      const seen = new Set(); r.stores = [...NEAR.stores, ...r.stores].filter(s => { const k = s.osm || (s.name + '|' + (s.street || '')); if (seen.has(k)) return false; seen.add(k); return true; }).sort((a, b) => a.dist - b.dist).slice(0, 40);
+    }
     const q = at.q || loc.label || NEAR.q || '';
     NEAR = r.stores.length
       ? { st: 'ok', stores: r.stores, radiusMi: r.radiusMi, label: loc.label || '', q, at: loc, source: r.source }
