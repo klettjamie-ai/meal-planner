@@ -224,15 +224,28 @@ header h1{display:flex;align-items:center;gap:8px}header h1 .logo{width:34px;hei
 .onbtn.on{border-color:#a855f7;background:#faf5ff}.onbtn.on .onst{background:#9333ea;color:#fff}.onhint{margin:6px 2px 0}
 .pill.onionp{background:#f3e8ff;color:#6b21a8;font-weight:700}.csave.onion{background:#faf5ff;border-color:#d8b4fe;color:#581c87}
 #onionBar .onionbox{margin:0 0 10px}
+
+/* remake-week cuisine chips */
+.cuiwrap{width:100%;margin-top:8px}.cuichips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.cuichip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;font:inherit;font-weight:600;font-size:13px;cursor:pointer;color:var(--ink);display:inline-flex;align-items:center;gap:4px}
+.cuichip.on{border-color:var(--pri);background:var(--soft);color:#9a3412}.cuichip.off,.cuichip:disabled{opacity:.45;cursor:not-allowed}
+.cuichip .pill{margin-left:2px}
+.btn:disabled{opacity:.55;cursor:wait}
+/* store search loader */
+.near-loading{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:14px;color:var(--ink);font-weight:600}
+.spin{width:20px;height:20px;border:2.5px solid var(--line);border-top-color:var(--pri);border-radius:50%;animation:nearspin .7s linear infinite;flex:none}
+@keyframes nearspin{to{transform:rotate(360deg)}}
+.nearacts{margin-top:8px;display:flex;flex-wrap:wrap;gap:8px}
 </style></head><body>
 <header><div class="wrap"><h1><img class="logo" src="logo.svg" alt="" width="34" height="36"> Chef Momo</h1><div class="chips" id="chips"></div></div></header>
 <main>
   <section class="card">
     <div class="wbar">
       <div class="f"><label for="weekSel">Week</label><div class="wsel"><button class="btn sec" id="wPrev" type="button" aria-label="Previous week">‹</button><select id="weekSel"></select><button class="btn sec" id="wNext" type="button" aria-label="Next week">›</button></div></div>
-      <div class="f planonly"><label for="cuisineSel">Cuisine</label><select id="cuisineSel"></select></div>
       <div class="planonly"><button class="btn big" id="gen" type="button">Make my week</button></div>
     </div>
+    <div class="cuiwrap planonly"><label id="cuiLbl">Cuisine</label><div class="cuichips" id="cuisinePick" role="group" aria-labelledby="cuiLbl"></div>
+      <p class="hint small" id="cuiHint">Tap more than one to mix cuisines. At least one is required.</p></div>
     <div id="onionBar" class="planonly"></div><div id="recBox" class="planonly"></div><div id="weekNotes"></div>
   </section>
   <section class="card">
@@ -912,7 +925,10 @@ function fitplanTargets(o) {
 }
 
 /* ---- stores near me: OpenStreetMap Nominatim (geocode) + Overpass (shops). Usage policy: ≤1 req/s, explicit search only (no per-keystroke), cached ---- */
-const NOMINATIM = 'https://nominatim.openstreetmap.org/search', OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'];
+const NOMINATIM = 'https://nominatim.openstreetmap.org/search', PHOTON = 'https://photon.komoot.io/api/', ZIPPO = 'https://api.zippopotam.us/us/';
+const OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter'];
+const OSM_TIMEOUT = 12000;
+const US_ZIP = /^(\d{5})(?:-\d{4})?$/;
 const MI = 1609.344;
 function haversine(a, b) { const R = 6371008.8, r = x => x * Math.PI / 180, dLa = r(b.lat - a.lat), dLo = r(b.lon - a.lon);
   const h = Math.sin(dLa / 2) ** 2 + Math.cos(r(a.lat)) * Math.cos(r(b.lat)) * Math.sin(dLo / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); }
@@ -935,24 +951,96 @@ function osmStore(el, at) { const t = el.tags || {}, lat = el.lat != null ? el.l
   s.dist = Math.round(haversine(at, s)); s.key = brandKey(s); if (inPL(s)) s.cc = 'PL'; return s; }
 // convenience shops (Żabka…) only within ~1.5 mi: dense cities have hundreds; no result cap that could drop the nearest stores
 function overpassQuery(at, r) { const ar = x => `(around:${Math.round(x)},${(+at.lat).toFixed(5)},${(+at.lon).toFixed(5)})`, a = ar(r);
-  return `[out:json][timeout:45];(${['supermarket', 'grocery', 'greengrocer', 'discount'].map(t => `nwr["shop"="${t}"]${a};`).join('')}nwr["shop"="convenience"]${ar(Math.min(r, 1.5 * MI))};);out center tags qt 2000;`; }
+  return `[out:json][timeout:10];(${['supermarket', 'grocery', 'greengrocer', 'discount'].map(t => `nwr["shop"="${t}"]${a};`).join('')}nwr["shop"="convenience"]${ar(Math.min(r, 1.5 * MI))};);out center tags qt 2000;`; }
 let _lastOsm = 0; const _osmCache = {};
-async function osmGet(url, opts, fetchFn, wait) { const k = url + (opts && opts.body || ''); if (_osmCache[k]) return _osmCache[k];
-  const dt = Date.now() - _lastOsm; if (dt < 1100) await (wait || (ms => new Promise(r => setTimeout(r, ms))))(1100 - dt); _lastOsm = Date.now();
-  const ac = typeof AbortController !== 'undefined' ? new AbortController() : null, to = ac && setTimeout(() => ac.abort(), 60000);
-  let res; try { res = await fetchFn(url, ac ? { ...opts, signal: ac.signal } : opts); } finally { if (to) clearTimeout(to); } if (!res.ok) throw new Error('http ' + res.status); const j = await res.json(); _osmCache[k] = j; return j; }
-/** geocode a typed address (one request; caller only calls on explicit Search) */
-async function geocode(q, { fetch: f, wait } = {}) { q = String(q || '').trim(); if (q.length < 4) return null;
-  const j = await osmGet(`${NOMINATIM}?format=jsonv2&limit=1&countrycodes=us,pl&accept-language=en,pl&q=${encodeURIComponent(q)}`, { headers: { Accept: 'application/json' }, referrerPolicy: 'strict-origin-when-cross-origin' }, f || fetch, wait);
-  return j && j[0] ? { lat: +j[0].lat, lon: +j[0].lon, label: j[0].display_name } : null; }
-/** grocery stores around a point: ~5 mi, widening to 10 / 20 mi when fewer than 5 */
-async function storesNear(at, { fetch: f, wait } = {}) { let out = [], r = 5;
-  for (r of [5, 10, 20]) { const opts = { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'data=' + encodeURIComponent(overpassQuery(at, r * MI)) };
-    let j = null, err = null; for (const url of OVERPASS) { try { j = await osmGet(url, opts, f || fetch, wait); break; } catch (e) { err = e; } } if (!j) throw err;
-    const seen = new Set(); out = (j.elements || []).map(e => osmStore(e, at)).filter(Boolean).filter(s => { const k = (s.name + '|' + (s.street || s.osm)).toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; }).sort((a, b) => a.dist - b.dist);
-    let nc = 0; out = out.filter(s => s.shop !== 'convenience' || ((s.key || s.cc === 'PL') && ++nc <= 10));
-    if (out.length >= 5) break; }
-  return { stores: out.slice(0, 40), radiusMi: r }; }
+function sleep(ms, wait) { return (wait || (t => new Promise(r => setTimeout(r, t))))(ms); }
+async function osmGet(url, opts, fetchFn, wait, timeoutMs) { const k = url + (opts && opts.body || ''); if (_osmCache[k]) return _osmCache[k];
+  const dt = Date.now() - _lastOsm; if (dt < 1100) await sleep(1100 - dt, wait); _lastOsm = Date.now();
+  const ms = timeoutMs != null ? timeoutMs : OSM_TIMEOUT;
+  const ac = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  let to, res;
+  try {
+    res = await new Promise((resolve, reject) => {
+      to = setTimeout(() => { if (ac) ac.abort(); reject(new Error('timeout')); }, ms);
+      Promise.resolve().then(() => fetchFn(url, ac ? { ...opts, signal: ac.signal } : opts)).then(resolve, reject);
+    });
+  } finally { if (to) clearTimeout(to); }
+  if (!res || !res.ok) throw new Error('http ' + ((res && res.status) || '0'));
+  const j = await res.json(); _osmCache[k] = j; return j; }
+function photonHit(j) {
+  const feats = (j && j.features) || [];
+  const f = feats.find(x => { const cc = (x.properties || {}).countrycode; return !cc || /^(US|PL)$/i.test(cc); }) || feats[0];
+  if (!f || !f.geometry || !f.geometry.coordinates) return null;
+  const [lon, lat] = f.geometry.coordinates, p = f.properties || {};
+  return { lat: +lat, lon: +lon, label: [p.name, p.city, p.state, p.country].filter(Boolean).join(', ') };
+}
+/** geocode a typed address (explicit Search only). Nominatim first; Photon + ZIP fallback if it errors. */
+async function geocode(q, { fetch: f, wait, timeout } = {}) { q = String(q || '').trim(); if (q.length < 4) return null;
+  const fetchFn = f || fetch; let err = null;
+  try {
+    const j = await osmGet(`${NOMINATIM}?format=jsonv2&limit=1&countrycodes=us,pl&accept-language=en,pl&q=${encodeURIComponent(q)}`, { headers: { Accept: 'application/json' }, referrerPolicy: 'strict-origin-when-cross-origin' }, fetchFn, wait, timeout);
+    if (j && j[0]) return { lat: +j[0].lat, lon: +j[0].lon, label: j[0].display_name };
+    return null;
+  } catch (e) { err = e; }
+  try { const hit = photonHit(await osmGet(`${PHOTON}?q=${encodeURIComponent(q)}&limit=5&lang=en`, { headers: { Accept: 'application/json' } }, fetchFn, wait, timeout)); if (hit) return hit; } catch (e) { err = e; }
+  const z = US_ZIP.exec(q);
+  if (z) {
+    try {
+      const j = await osmGet(ZIPPO + z[1], { headers: { Accept: 'application/json' } }, fetchFn, wait, timeout);
+      const pl = j && j.places && j.places[0];
+      if (pl) return { lat: +pl.latitude, lon: +pl.longitude, label: `${z[1]}, ${pl['place name']}, ${pl.state}, United States` };
+    } catch (e) { err = e; }
+  }
+  if (err) throw err;
+  return null;
+}
+function parseStores(rows, at) {
+  const seen = new Set(); let nc = 0;
+  return rows.filter(Boolean).filter(s => { const k = (s.name + '|' + (s.street || s.osm)).toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; })
+    .sort((a, b) => a.dist - b.dist)
+    .filter(s => s.shop !== 'convenience' || ((s.key || s.cc === 'PL') && ++nc <= 10));
+}
+function nominatimStore(e, at) {
+  if (!e || !e.name || e.lat == null) return null;
+  const typ = e.type || e.addresstype || 'supermarket';
+  if (/fuel|pharmacy|gas|atm|parking/i.test(typ)) return null;
+  const addr = e.address || {}, osmType = ({ node: 'node', way: 'way', relation: 'relation', N: 'node', W: 'way', R: 'relation' })[e.osm_type] || (e.osm_type || 'node');
+  const street = [addr.house_number, addr.road || addr.street].filter(Boolean).join(' ');
+  const s = { osm: `${osmType}/${e.osm_id}`, name: e.name, brand: (e.extratags && (e.extratags.brand || e.extratags.operator)) || '', shop: typ === 'wholesale' || typ === 'department_store' ? typ : (typ || 'supermarket'), street, city: addr.city || addr.town || addr.village || addr.hamlet || '', state: addr.state || '', lat: +e.lat, lon: +e.lon };
+  s.dist = Math.round(haversine(at, s)); s.key = brandKey(s); if (inPL(s)) s.cc = 'PL'; return s;
+}
+function viewbox(at, mi) { const dLat = mi / 69, dLon = mi / (69 * Math.cos(at.lat * Math.PI / 180)); return [at.lon - dLon, at.lat + dLat, at.lon + dLon, at.lat - dLat].join(','); }
+async function nominatimStores(at, mi, fetchFn, wait, timeout) {
+  const qs = mi >= 10 ? ['supermarket', 'Costco'] : ['supermarket'];
+  let rows = [];
+  for (const q of qs) {
+    const j = await osmGet(`${NOMINATIM}?format=jsonv2&limit=50&addressdetails=1&extratags=1&bounded=1&countrycodes=us,pl&accept-language=en,pl&viewbox=${viewbox(at, mi)}&q=${encodeURIComponent(q)}`, { headers: { Accept: 'application/json' }, referrerPolicy: 'strict-origin-when-cross-origin' }, fetchFn, wait, timeout);
+    rows = rows.concat((j || []).map(e => nominatimStore(e, at)));
+  }
+  return parseStores(rows, at).filter(s => s.dist <= mi * MI + 200);
+}
+/** grocery stores around a point: ~5 mi, widening to 10 / 20 mi when fewer than 5. Overpass first; Nominatim viewbox fallback if every Overpass endpoint fails. */
+async function storesNear(at, { fetch: f, wait, timeout, radii } = {}) {
+  const fetchFn = f || fetch, rs = radii && radii.length ? radii : [5, 10, 20];
+  let out = [], r = rs[0], overpassDead = false, lastErr = null, source = 'overpass';
+  for (r of rs) {
+    if (!overpassDead) {
+      const opts = { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'data=' + encodeURIComponent(overpassQuery(at, r * MI)) };
+      let j = null, err = null;
+      for (const url of OVERPASS) { try { j = await osmGet(url, opts, fetchFn, wait, timeout); break; } catch (e) { err = e; } }
+      if (j) {
+        out = parseStores((j.elements || []).map(e => osmStore(e, at)), at); source = 'overpass';
+        if (out.length >= 5) break;
+        continue;
+      }
+      lastErr = err; overpassDead = true;
+    }
+    try { out = await nominatimStores(at, r, fetchFn, wait, timeout); source = 'nominatim'; if (out.length >= 5) break; } catch (e) { lastErr = e; }
+  }
+  if (out.length) return { stores: out.slice(0, 40), radiusMi: r, source };
+  if (lastErr) throw lastErr;
+  return { stores: [], radiusMi: r, source };
+}
 
 /* ---- pregnancy & postpartum (ACOG / USDA DGA / CDC / FDA guidance). Not medical advice. ---- */
 const STAGE_SOURCES = [
@@ -1923,7 +2011,7 @@ function prepGuide(plan, recipes, { level, known, maybe, startMin = 600, equip }
     cook: plan.cook.map(c => ({ ...c, name: byId[c.id] && byId[c.id].name })), riceCups, warn, needContainers: needC, nFreeze, equip: eq, flags, maybe: [...maybeSet] };
 }
 
-if (typeof module !== 'undefined') module.exports = { PLN_RATE, PLN_NOTE, MONEY, plnNum, inPL, money, haversine, distText, brandKey, osmStore, overpassQuery, geocode, storesNear, fishOz, ensureFish, STAGE_SOURCES, STAGE_DISCLAIMER, PREG_KCAL, stageOf, stageKey, stageLabel, gainRange, NUTS, nutTags, isFishMeal, stageRecipe, stagePool, dayNutrients, fishServings, PREG_EXCLUDE, CURED_RX, measure, unitText, isLiquid, gPerCup, weekVariety, recVegKeys, ADDINS, ADDV, VEG_MODES, vegBoost, vegNote, dayVeg, pickSides, starchK, mergeSpecials, slugify, PRICE, costSummary, regUnitPrice, saleUnitPrice, CUISINES, LEVELS, DAYS, SECTIONS, TECH, QUIZ, scoreQuiz, macroTargets, fitplanTargets, specialsActive, matchSpecial, saleHits, recommendCuisine, recentCuisines, buildWeekPlan, buildOnionPlan, planOK, recipeDeals, onionTerm, onionRecipe, onionPool, planDeals, ONION_PMIN, ONION_SUBS, groceryList, calcMacros, dietFilter, specialSafe, asList, amountText, batchList, inlineAmounts, equipPlan, equipFilter, EQUIP_DEFAULT, FREEZER_CAP, laneOf, servWords, servInfo, portionText, portionVol, macroLine, qtrs, metricText, qtyText, fmtQty, wt, wu, LB_KG, swapCandidates, swapRecipe, finalizeDays, swapName, SWAPS, cuisineFeasible, progressInfo, PACE, prepGuide, mondayOf, defaultWeek, defaultShop, laneOf, reheatOf, addDays, iso, parseISO };
+if (typeof module !== 'undefined') module.exports = { OSM_TIMEOUT, OVERPASS, nominatimStore, parseStores, PLN_RATE, PLN_NOTE, MONEY, plnNum, inPL, money, haversine, distText, brandKey, osmStore, overpassQuery, geocode, storesNear, fishOz, ensureFish, STAGE_SOURCES, STAGE_DISCLAIMER, PREG_KCAL, stageOf, stageKey, stageLabel, gainRange, NUTS, nutTags, isFishMeal, stageRecipe, stagePool, dayNutrients, fishServings, PREG_EXCLUDE, CURED_RX, measure, unitText, isLiquid, gPerCup, weekVariety, recVegKeys, ADDINS, ADDV, VEG_MODES, vegBoost, vegNote, dayVeg, pickSides, starchK, mergeSpecials, slugify, PRICE, costSummary, regUnitPrice, saleUnitPrice, CUISINES, LEVELS, DAYS, SECTIONS, TECH, QUIZ, scoreQuiz, macroTargets, fitplanTargets, specialsActive, matchSpecial, saleHits, recommendCuisine, recentCuisines, buildWeekPlan, buildOnionPlan, planOK, recipeDeals, onionTerm, onionRecipe, onionPool, planDeals, ONION_PMIN, ONION_SUBS, groceryList, calcMacros, dietFilter, specialSafe, asList, amountText, batchList, inlineAmounts, equipPlan, equipFilter, EQUIP_DEFAULT, FREEZER_CAP, laneOf, servWords, servInfo, portionText, portionVol, macroLine, qtrs, metricText, qtyText, fmtQty, wt, wu, LB_KG, swapCandidates, swapRecipe, finalizeDays, swapName, SWAPS, cuisineFeasible, progressInfo, PACE, prepGuide, mondayOf, defaultWeek, defaultShop, laneOf, reheatOf, addDays, iso, parseISO };
 </script>
 <script>/* ===== UI ===== */
 const $ = id => document.getElementById(id);
@@ -2087,8 +2175,14 @@ function renderWeekBar() {
   const w = week(), dr = S.draft[S.cur] || {};
   const raw = dr.pick || (w ? (w.mode === 'rec' ? '__rec' : w.mode === 'combo' ? '__combo' : (w.cuisines && w.cuisines.length > 1 ? w.cuisines : w.cuisine)) : '__rec');
   const pick = pickKey(raw);
-  $('cuisineSel').innerHTML = `<option value="__rec">✨ Surprise me</option><option value="__combo">✨ Surprise combo</option>` + (pick === '__multi' ? `<option value="__multi">${esc(cLabel(raw))}</option>` : '') + CUISINES.map(c => `<option value="${c}">${EMOJI[c]} ${c}${feas(c).ok ? '' : ' · too few for you'}</option>`).join('') + `<option value="__mix">🍱 Mix cuisines…</option>`;
-  $('cuisineSel').value = pick;
+  if ($('cuisinePick')) {
+    $('cuisinePick').innerHTML = cuisineChipsHTML(raw, computeRec());
+    $('cuisinePick').querySelectorAll('[data-c]').forEach(b => b.onclick = () => {
+      const next = toggleTile(raw, b.dataset.c, true);
+      (S.draft[S.cur] = S.draft[S.cur] || {}).pick = Array.isArray(next) && next.length === 1 ? next[0] : next;
+      save(); renderWeekBar();
+    });
+  }
   $('gen').textContent = w ? '↻ Remake week' : 'Make my week';
   const rec = pick === '__rec' || pick === '__combo' ? (w && w.mode === (pick === '__rec' ? 'rec' : 'combo') && !dr.pick && w.rec ? w.rec : computeRec()) : null;
   $('recBox').innerHTML = rec && !rec.cuisine ? `<div class="note warn small">${esc(rec.reasons[0])}</div>` : rec && pick === '__combo' ? `<div class="rec">✨ <b>${esc(rec.combo ? cLabel(rec.combo) : cLabel(rec.cuisine))}</b> <span class="muted small">${esc(rec.comboWhy || 'No good combo this week. Using one cuisine.')}</span></div>` : rec ? `<div class="rec">✨ <b>${EMOJI[rec.cuisine] || ''} ${esc(rec.cuisine)}</b> <span class="muted small">${esc(rec.line || '')}</span>${rec.combo ? ` <button class="btn sm sec" type="button" id="useCombo">or mix ${esc(rec.combo.join(' + '))}</button>` : ''}
@@ -2108,14 +2202,21 @@ function renderWeekBar() {
 $('weekSel').addEventListener('change', e => { S.cur = e.target.value; save(); renderAll(); });
 $('wPrev').addEventListener('click', () => { S.cur = addDays(S.cur, -7); save(); renderAll(); });
 $('wNext').addEventListener('click', () => { S.cur = addDays(S.cur, 7); save(); renderAll(); });
-$('cuisineSel').addEventListener('change', e => { const v = e.target.value; if (v === '__mix') { openMix(); renderWeekBar(); return; } if (v === '__multi') return; (S.draft[S.cur] = S.draft[S.cur] || {}).pick = v; save(); renderWeekBar(); });
-const curPick = () => { const dr = S.draft[S.cur] || {}, v = $('cuisineSel').value; return v === '__multi' ? (dr.pick || (week() && week().cuisines)) : v; };
+const curRaw = () => { const dr = S.draft[S.cur] || {}, w = week(); return dr.pick || (w ? (w.mode === 'rec' ? '__rec' : w.mode === 'combo' ? '__combo' : (w.cuisines && w.cuisines.length > 1 ? w.cuisines : w.cuisine)) : '__rec'); };
+const curPick = () => curRaw();
+function cuisineChipsHTML(sel, rec) {
+  const on = c => Array.isArray(sel) ? sel.includes(c) : sel === c;
+  const recL = rec && rec.cuisine ? `✨ Surprise me: ${esc(rec.cuisine)}` : '✨ Surprise me';
+  const comboL = rec && rec.combo ? `✨ Surprise combo: ${esc(rec.combo.join(' + '))}` : '✨ Surprise combo';
+  const chip = (c, label, ok = true) => `<button type="button" class="cuichip${on(c) ? ' on' : ''}${ok ? '' : ' off'}" data-c="${c}" aria-pressed="${on(c)}"${ok ? '' : ' title="Not enough recipes for your allergies/dislikes"'}">${label}${on(c) && Array.isArray(sel) && sel.length > 1 ? ` <span class="pill">${sel.indexOf(c) + 1}</span>` : ''}</button>`;
+  return chip('__rec', recL) + chip('__combo', comboL) + CUISINES.map(c => chip(c, `${EMOJI[c]} ${c}`, feas(c).ok)).join('');
+}
 function tilesHTML(sel, rec) { const on = c => Array.isArray(sel) ? sel.includes(c) : sel === c;
   return `<div class="tiles">${rec && rec.cuisine ? `<button class="tile rec ${sel === '__rec' ? 'on' : ''}" data-c="__rec" type="button"><span class="e">✨</span>Surprise me: <b>${esc(rec.cuisine)}</b><br><span class="small muted">${esc(rec.line)}</span></button>` : ''}
     ${rec && rec.combo ? `<button class="tile rec ${sel === '__combo' ? 'on' : ''}" data-c="__combo" type="button"><span class="e">✨</span>Surprise combo: <b>${esc(rec.combo.join(' + '))}</b></button>` : ''}
-    ${CUISINES.map(c => { const ok = feas(c).ok; return `<button class="tile ${on(c) ? 'on' : ''}${ok ? '' : ' off'}" data-c="${c}" type="button" aria-pressed="${on(c)}"${ok ? '' : ' disabled title="Not enough recipes for your allergies/dislikes"'}><span class="e">${EMOJI[c]}</span>${c}${on(c) && Array.isArray(sel) && sel.length > 1 ? ` <span class="pill">${sel.indexOf(c) + 1}</span>` : ''}${ok ? '' : '<br><span class="small muted">too few for you</span>'}</button>`; }).join('')}</div>
+    ${CUISINES.map(c => { const ok = feas(c).ok; return `<button class="tile ${on(c) ? 'on' : ''}${ok ? '' : ' off'}" data-c="${c}" type="button" aria-pressed="${on(c)}"${ok ? '' : ' title="Not enough recipes for your allergies/dislikes"'}><span class="e">${EMOJI[c]}</span>${c}${on(c) && Array.isArray(sel) && sel.length > 1 ? ` <span class="pill">${sel.indexOf(c) + 1}</span>` : ''}${ok ? '' : '<br><span class="small muted">too few for you</span>'}</button>`; }).join('')}</div>
     <p class="hint">Tap more than one to mix cuisines (up to 3 get a main; extras show up at breakfast/snacks).</p>`; }
-function toggleTile(sel, c) { if (c.startsWith('__')) return c; const a = Array.isArray(sel) ? [...sel] : (sel && !sel.startsWith('__') ? [sel] : []); const i = a.indexOf(c); if (i >= 0) a.splice(i, 1); else a.push(c); return a.length ? a : '__rec'; }
+function toggleTile(sel, c, keepOne) { if (c.startsWith('__')) return c; const a = Array.isArray(sel) ? [...sel] : (sel && !String(sel).startsWith('__') ? [sel] : []); const i = a.indexOf(c); if (i >= 0) { if (keepOne && a.length === 1) return a; a.splice(i, 1); } else a.push(c); return a.length ? a : '__rec'; }
 function openMix() { const rec = computeRec(); const dr = S.draft[S.cur] || {}; let sel = Array.isArray(dr.pick) ? dr.pick : (week() && week().cuisines && week().cuisines.length > 1 ? week().cuisines : []);
   const draw = () => { const ok = !Array.isArray(sel) || !sel.length || feas(sel).ok;
     openModal(`<div class="sheet"><div class="grab"></div><h2>Mix cuisines 🍱</h2>${tilesHTML(sel, rec)}${Array.isArray(sel) && sel.length > 1 && !ok ? tooFewNote(sel.join(' + ')) : ''}
@@ -2437,24 +2538,41 @@ const fold = s => String(s || '').toLowerCase().replace(/ł/g, 'l').normalize('N
 let NEAR = { st: 'idle', stores: [], msg: '' };
 const radTxt = mi => S.units === 'metric' ? `${Math.round(mi * 1.609344)} km` : `${mi} mi`;
 const nearSel = s => S.stores.some(x => (x.osm && x.osm === s.osm) || (s.key && STORES[s.key].city && x.key === s.key && !x.osm));
+function nearPlace(n) { return (n && (n.q || (n.label && n.label.split(',').slice(0, 3).join(',').trim()))) || 'that location'; }
+function nearWidenBtn(n) { const cur = n.radiusMi || 5, next = cur < 10 ? 10 : cur < 20 ? 20 : cur < 40 ? 40 : 0; if (!next) return ''; return `<button type="button" class="btn sm sec" data-nearact="widen" data-mi="${next}">Search within ${radTxt(next)}</button>`; }
 function nearHTML() { const n = NEAR;
-  if (n.st === 'busy') return `<p class="hint">🔎 ${esc(n.msg || 'Searching…')}</p>`;
-  if (n.st === 'err' || n.st === 'none') return `<div class="note ${n.st === 'err' ? 'warn' : ''} small">${esc(n.msg)}</div>`;
+  if (n.st === 'busy') return `<p class="near-loading" role="status" aria-live="polite"><span class="spin" aria-hidden="true"></span> Searching for stores…</p>`;
+  if (n.st === 'err') return `<div class="note warn small">${esc(n.msg)}</div><div class="nearacts"><button type="button" class="btn sm" data-nearact="retry">Retry</button></div>`;
+  if (n.st === 'none') return `<div class="note small">${esc(n.msg)}</div><div class="nearacts">${n.canWiden !== false ? nearWidenBtn(n) : ''}</div>`;
   if (n.st !== 'ok') return '';
   return `<p class="hint small">${n.stores.length} grocery stores within ${radTxt(n.radiusMi)}${n.label ? ' of ' + esc(n.label.split(',').slice(0, 3).join(',')) : ''} · tap to add (pick several)</p>${n.stores.map((x, i) => { const on = nearSel(x), deal = x.key && STORES[x.key];
-    return `<button type="button" class="nst${on ? ' on' : ''}" data-near="${i}" aria-pressed="${on}"><span class="nck">${on ? '✓' : '+'}</span><span class="nmain"><b>${esc(x.name)}</b>${x.brand && x.brand !== x.name ? ` <span class="muted small">${esc(x.brand)}</span>` : ''}${deal ? ` <span class="pill sale small">🏷 ${STORES[x.key].city ? 'weekly deals' : 'weekly ad'}</span>` : ''}<span class="small muted nad">${esc([x.street, x.city].filter(Boolean).join(', ') || x.shop)}</span></span><span class="ndist">${distText(x.dist, S.units)}</span></button>`; }).join('')}<p class="hint small">Store data © OpenStreetMap contributors</p>`; }
+    return `<button type="button" class="nst${on ? ' on' : ''}" data-near="${i}" aria-pressed="${on}"><span class="nck">${on ? '✓' : '+'}</span><span class="nmain"><b>${esc(x.name)}</b>${x.brand && x.brand !== x.name ? ` <span class="muted small">${esc(x.brand)}</span>` : ''}${deal ? ` <span class="pill sale small">🏷 ${STORES[x.key].city ? 'weekly deals' : 'weekly ad'}</span>` : ''}<span class="small muted nad">${esc([x.street, x.city].filter(Boolean).join(', ') || x.shop)}</span></span><span class="ndist">${distText(x.dist, S.units)}</span></button>`; }).join('')}<div class="nearacts">${n.radiusMi < 40 ? nearWidenBtn(n) : ''}</div><p class="hint small">Store data © OpenStreetMap contributors</p>`; }
 async function runNear(pre, at, after) {
-  const box = $(pre + 'Near'), draw = () => { if ($(pre + 'Near')) { $(pre + 'Near').innerHTML = nearHTML(); bindNear(pre, after); } };
-  if (!navigator.onLine) { NEAR = { st: 'err', stores: [], msg: 'You\u2019re offline. Connect to search for nearby stores, or add one by name above.' }; return draw(); }
+  const setBusy = on => { ['NearGo', 'Geo', 'Addr'].forEach(s => { const el = $(pre + s); if (el) el.disabled = !!on; }); };
+  const draw = () => { if ($(pre + 'Near')) { $(pre + 'Near').innerHTML = nearHTML(); bindNear(pre, after); } setBusy(NEAR.st === 'busy'); };
+  if (!navigator.onLine) { NEAR = { st: 'err', stores: [], msg: 'You\u2019re offline. Connect to search for nearby stores, or add one by name above.', at }; return draw(); }
   try {
-    if (at.q) { NEAR = { st: 'busy', stores: [], msg: 'Finding that address…' }; draw(); const g = await geocode(at.q); if (!g) { NEAR = { st: 'none', stores: [], msg: 'Couldn\u2019t find that address. Try adding the city, e.g. “5587 Sepulveda Blvd, Culver City, CA” or “Marszałkowska 104, Warszawa”.' }; return draw(); } at = g; }
-    NEAR = { st: 'busy', stores: [], msg: 'Looking for grocery stores nearby…' }; draw();
-    const r = await storesNear(at);
-    NEAR = r.stores.length ? { st: 'ok', stores: r.stores, radiusMi: r.radiusMi, label: at.label || '' } : { st: 'none', stores: [], msg: `No grocery stores found within ${radTxt(r.radiusMi)}. Add one by name above.` };
-  } catch (e) { NEAR = { st: 'err', stores: [], msg: 'Store search is unavailable right now (network or OpenStreetMap busy). Try again in a minute, or add a store by name above.' }; }
+    NEAR = { st: 'busy', stores: [], msg: 'Searching for stores…', q: at.q || NEAR.q, label: at.label || '', at, radiusMi: at.radii ? at.radii[0] : (NEAR.radiusMi || 5) }; draw();
+    let loc = at;
+    if (at.q && (at.lat == null || at.lon == null)) {
+      const g = await geocode(at.q);
+      if (!g) { NEAR = { st: 'none', stores: [], msg: 'Couldn\u2019t find that address. Try adding the city, e.g. “5587 Sepulveda Blvd, Culver City, CA” or “Marszałkowska 104, Warszawa”.', q: at.q, at, canWiden: false }; return draw(); }
+      loc = { ...at, ...g };
+    }
+    const r = await storesNear(loc, at.radii ? { radii: at.radii } : {});
+    const q = at.q || loc.label || NEAR.q || '';
+    NEAR = r.stores.length
+      ? { st: 'ok', stores: r.stores, radiusMi: r.radiusMi, label: loc.label || '', q, at: loc, source: r.source }
+      : { st: 'none', stores: [], radiusMi: r.radiusMi, q, at: loc, canWiden: r.radiusMi < 40, msg: `No stores found near ${q || 'that location'}, try a larger radius or another ZIP` };
+  } catch (e) { NEAR = { st: 'err', stores: [], msg: 'Store search is unavailable right now (network or OpenStreetMap busy). Try again in a minute, or add a store by name above.', at, q: at.q || NEAR.q, label: at.label || NEAR.label }; }
   draw();
 }
 function bindNear(pre, after) { const box = $(pre + 'Near'); if (!box) return;
+  box.querySelectorAll('[data-nearact]').forEach(b => b.onclick = () => {
+    const act = b.dataset.nearact, loc = NEAR.at || {};
+    if (act === 'retry') return runNear(pre, loc.lat != null ? loc : { q: NEAR.q || loc.q, ...loc }, after);
+    if (act === 'widen') { const mi = +b.dataset.mi || 20; return runNear(pre, { ...loc, q: loc.q || NEAR.q, radii: [mi] }, after); }
+  });
   box.querySelectorAll('[data-near]').forEach(b => b.onclick = () => { const x = NEAR.stores[+b.dataset.near]; const i = S.stores.findIndex(y => (y.osm && y.osm === x.osm) || (x.key && STORES[x.key].city && y.key === x.key && !y.osm));
     if (i >= 0) { if (S.stores.length > 1) S.stores.splice(i, 1); }
     else { const city = [x.city, x.state].filter(Boolean).join(', '); const addr = [x.street, x.city].filter(Boolean).join(', ');
@@ -2465,9 +2583,9 @@ function bindStore(pre, after) {
     S.nearQ = q; save(); runNear(pre, { q }, after); };
   $(pre + 'NearGo').onclick = go; $(pre + 'Addr').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); go(); } };
   $(pre + 'Geo').onclick = () => { if (!navigator.geolocation) { NEAR = { st: 'err', stores: [], msg: 'Location isn\u2019t available in this browser. Type your address instead.' }; $(pre + 'Near').innerHTML = nearHTML(); return; }
-    NEAR = { st: 'busy', stores: [], msg: 'Getting your location…' }; $(pre + 'Near').innerHTML = nearHTML();
+    NEAR = { st: 'busy', stores: [], msg: 'Searching for stores…' }; $(pre + 'Near').innerHTML = nearHTML(); if ($(pre + 'NearGo')) $(pre + 'NearGo').disabled = true; if ($(pre + 'Geo')) $(pre + 'Geo').disabled = true;
     navigator.geolocation.getCurrentPosition(p => runNear(pre, { lat: p.coords.latitude, lon: p.coords.longitude, label: 'your location' }, after),
-      () => { NEAR = { st: 'err', stores: [], msg: 'Location permission was denied. Type your address instead.' }; $(pre + 'Near').innerHTML = nearHTML(); }, { timeout: 10000, maximumAge: 600000 }); };
+      () => { NEAR = { st: 'err', stores: [], msg: 'Location permission was denied. Type your address instead.' }; $(pre + 'Near').innerHTML = nearHTML(); if ($(pre + 'NearGo')) $(pre + 'NearGo').disabled = false; if ($(pre + 'Geo')) $(pre + 'Geo').disabled = false; }, { timeout: 10000, maximumAge: 600000 }); };
   bindNear(pre, after);
   const sug = () => { const q = fold($(pre + 'Q').value.trim()), loc = $(pre + 'Loc').value.trim();
     const m = Object.entries(STORES).filter(([k, v]) => k !== 'custom' && !(v.city && S.stores.some(x => x.key === k)) && (!q || fold(v.full + ' ' + v.name + ' ' + v.city).includes(q)));
