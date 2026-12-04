@@ -2,19 +2,83 @@
  "store": "superking-culvercity",
  "name": "Super King Markets",
  "city": "Culver City, CA",
- "validFrom": "2026-11-16",
- "validTo": "2026-11-22",
+ "validFrom": "2026-11-30",
+ "validTo": "2026-12-06",
  "source": "https://www.superkingmarkets.com/weekly-ad",
- "fetched": "2026-11-20",
- "updated": "2026-11-20T17:20:20Z",
+ "fetched": "2026-12-04",
+ "updated": "2026-12-04T17:19:35Z",
  "items": [
   {
-   "name": "Satsuma Tangerines",
-   "price": "99¢ lb (Grown in California)",
+   "name": "Vital Farms Organic Pasture Raised Large Grade A Eggs Dozen",
+   "price": "$6.99",
+   "sec": "D",
+   "kw": [
+    "eggs"
+   ]
+  },
+  {
+   "name": "Pistachios Roasted and Salted",
+   "price": "$4.99 lb",
+   "sec": "G",
+   "kw": [
+    "pistachio"
+   ]
+  },
+  {
+   "name": "Lombardi Grapeseed, Avocado or Extra Virgin Olive Oil Blend 2 Ltr",
+   "price": "$5.99",
    "sec": "P",
    "kw": [
-    "tangerine",
-    "satsuma"
+    "avocado",
+    "olive oil"
+   ]
+  },
+  {
+   "name": "Essential Everyday Tomato Sauce Regular or No Salt 8 oz",
+   "price": "49¢",
+   "sec": "P",
+   "kw": [
+    "tomato"
+   ]
+  },
+  {
+   "name": "De Cecco Pasta 16 oz Selected Varieties",
+   "price": "2 for $4 (single unit $2.99 ea; must buy 2)",
+   "sec": "G",
+   "kw": [
+    "pasta"
+   ]
+  },
+  {
+   "name": "Carbone Pasta Sauce 24 oz Selected Varieties",
+   "price": "$5.99",
+   "sec": "G",
+   "kw": [
+    "pasta"
+   ]
+  },
+  {
+   "name": "Al Mashrek Green Olives With Thyme or Lemon 1700 Grams",
+   "price": "$7.49",
+   "sec": "P",
+   "kw": [
+    "lemon"
+   ]
+  },
+  {
+   "name": "Bettino Jasmine Rice 5 lb or Lombardi Organic Apple Cider Vinegar 1 Ltr",
+   "price": "$3.49",
+   "sec": "G",
+   "kw": [
+    "white rice"
+   ]
+  },
+  {
+   "name": "Mott's Clamato Tomato Cocktail 64 oz",
+   "price": "$3.99",
+   "sec": "P",
+   "kw": [
+    "tomato"
    ]
   },
   {
@@ -26,95 +90,11 @@
    ]
   },
   {
-   "name": "Royal Basmati Rice 10 lb",
-   "price": "$9.99",
-   "sec": "P",
-   "kw": [
-    "white rice"
-   ]
-  },
-  {
-   "name": "Al Nour Extra Virgin Olive Oil 2.8 Ltr",
-   "price": "$16.99 (limit 2; after limit $21.99 ea)",
-   "sec": "G",
-   "kw": [
-    "olive oil"
-   ]
-  },
-  {
-   "name": "Barilla Pasta 16 oz Selected Varieties",
-   "price": "99¢ (limit 5; single unit $1.49 ea)",
-   "sec": "G",
-   "kw": [
-    "pasta"
-   ]
-  },
-  {
-   "name": "San Lucas Avocado or Extra Virgin Olive Oil 1 Ltr",
-   "price": "$6.99",
-   "sec": "P",
-   "kw": [
-    "avocado",
-    "olive oil"
-   ]
-  },
-  {
-   "name": "Royal Hot or Mild Pepper Paste 580 Grams",
-   "price": "$4.49",
-   "sec": "G",
-   "kw": [
-    "tomato paste",
-    "pepper paste"
-   ]
-  },
-  {
-   "name": "Aiello Tomato Paste 720 Grams or Araks Plain Eggplant Spread, Imam Bayildi 500 Grams",
-   "price": "2 for $5",
-   "sec": "D",
-   "kw": [
-    "tomato paste",
-    "pepper paste"
-   ]
-  },
-  {
-   "name": "Mid East Garbanzo or Fava Beans 15 oz",
-   "price": "99¢",
-   "sec": "G",
-   "kw": [
-    "fava"
-   ]
-  },
-  {
-   "name": "Mid East Tahini 32 oz",
-   "price": "$7.99",
-   "sec": "G",
-   "kw": [
-    "tahini"
-   ]
-  },
-  {
-   "name": "Salmon Steak",
-   "price": "$5.99 lb",
-   "sec": "M",
-   "kw": [
-    "salmon"
-   ]
-  },
-  {
-   "name": "Boneless Chicken Breast",
-   "price": "$1.99 lb",
+   "name": "Chicken Breast Bone In",
+   "price": "$1.69 lb",
    "sec": "M",
    "kw": [
     "chicken breast"
-   ]
-  },
-  {
-   "name": "Beef Top Round Steak or Stew Meat",
-   "price": "$5.99 lb (USDA Choice)",
-   "sec": "M",
-   "kw": [
-    "stew meat",
-    "chuck"
    ]
   },
   {
@@ -126,6 +106,31 @@
    ]
   },
   {
+   "name": "Pork Loin Chops Center Cut or Stew Meat",
+   "price": "$2.99 lb",
+   "sec": "M",
+   "kw": [
+    "stew meat",
+    "chuck"
+   ]
+  },
+  {
+   "name": "Ground Beef 73 % Lean or Diced Steak Taco Meat",
+   "price": "$5.99 lb",
+   "sec": "M",
+   "kw": [
+    "ground beef"
+   ]
+  },
+  {
+   "name": "Pork Short Ribs or Riblets",
+   "price": "$3.49 lb",
+   "sec": "M",
+   "kw": [
+    "flanken"
+   ]
+  },
+  {
    "name": "Chicken Thighs or Whole Legs",
    "price": "$1.49 lb",
    "sec": "M",
@@ -134,19 +139,11 @@
    ]
   },
   {
-   "name": "Ground Beef 73% Lean or Diced Taco Meat Regular or Marinated",
-   "price": "$5.99 lb",
+   "name": "Salmon Steak",
+   "price": "$6.99 lb",
    "sec": "M",
    "kw": [
-    "ground beef"
-   ]
-  },
-  {
-   "name": "Head On Raw Shrimp 30/40 ct 4 lb Box",
-   "price": "$3.99 lb",
-   "sec": "M",
-   "kw": [
-    "shrimp"
+    "salmon"
    ]
   },
   {
@@ -158,15 +155,7 @@
    ]
   },
   {
-   "name": "SK EZ Peel Raw Shrimp 16/20 ct 2 lb Bag or Yellowfin Tuna Steak 2 lb Bag",
-   "price": "$6.99 lb",
-   "sec": "M",
-   "kw": [
-    "shrimp"
-   ]
-  },
-  {
-   "name": "Whole Cleaned Tilapia or SK Imitation Crab Meat 2 lb pk",
+   "name": "SK Imitation Crab Meat 2 lb pk or Whole Cleaned Tilapia",
    "price": "$2.49 lb",
    "sec": "M",
    "kw": [
@@ -174,23 +163,23 @@
    ]
   },
   {
-   "name": "Indo European Fillo Dough Kataifi 16 oz or Zergut Puff Pastry Squares 8 ct",
-   "price": "2 for $5",
-   "sec": "D",
+   "name": "Head on Raw Shrimp 30/40 ct 4 lb Box",
+   "price": "$3.99 lb",
+   "sec": "M",
    "kw": [
-    "fillo"
+    "shrimp"
    ]
   },
   {
-   "name": "Vital Farms Pasture Raised Dozen Eggs Grade A or Fairlife Milk 52 oz Selected Varieties",
-   "price": "$4.99",
+   "name": "Valbreso French Feta 400 Grams",
+   "price": "$7.99",
    "sec": "D",
    "kw": [
-    "eggs"
+    "feta"
    ]
   },
   {
-   "name": "Cacique Ranchero Queso Fresco 10 oz, Crema Mexicana, or Crema Con Sal 15 oz",
+   "name": "Cacique Queso Fresco 10 oz, Crema Salvadorena or Agria 15 oz",
    "price": "2 for $5",
    "sec": "D",
    "kw": [
@@ -199,32 +188,7 @@
    ]
   },
   {
-   "name": "Montana Frozen Okra #1 14 oz or Montana Double Peeled Fava Beans 14 oz",
-   "price": "$1.99",
-   "sec": "D",
-   "kw": [
-    "okra",
-    "fava"
-   ]
-  },
-  {
-   "name": "Kareem's Frozen Falafel 12 ct 12.8 oz or Nanka Egg Roll Skin 24 oz",
-   "price": "$3.99",
-   "sec": "D",
-   "kw": [
-    "eggs"
-   ]
-  },
-  {
-   "name": "Montana Frozen Molokhia Minced 14 oz or Farmer John Breakfast Links Classic or Maple 8 oz",
-   "price": "2 for $3",
-   "sec": "D",
-   "kw": [
-    "molokhia"
-   ]
-  },
-  {
-   "name": "Bulgarian Feta Cheese or Greek Imported Kalamata Olives",
+   "name": "Domestic Feta Cheese or Serv-Rite Bar'M Smoked Pit Ham",
    "price": "$3.49 lb",
    "sec": "D",
    "kw": [
@@ -232,67 +196,29 @@
    ]
   },
   {
-   "name": "El Mexicano Panela Cheese or Oaxaca String Cheese",
-   "price": "$4.49 lb",
+   "name": "El Mexicano Fresco Cheese or Oaxaca String Cheese",
+   "price": "$4.99 lb",
    "sec": "D",
    "kw": [
     "string cheese"
    ]
   },
   {
-   "name": "Principe Italian Mortadella With Pistachio or BelGioioso Italian Gorgonzola",
-   "price": "$5.99 lb",
-   "sec": "D",
-   "kw": [
-    "pistachio"
-   ]
-  },
-  {
-   "name": "Andy's Moscow Style Garlic Ham or Jennie-O Cajun or Cracked Pepper Turkey Breast",
-   "price": "$6.49 lb",
-   "sec": "D",
-   "kw": [
-    "garlic"
-   ]
-  },
-  {
-   "name": "Mikailian Mortadella with Garlic, Without Garlic or Busseto Dry Salami",
-   "price": "$8.49 lb",
-   "sec": "D",
-   "kw": [
-    "garlic"
-   ]
-  },
-  {
-   "name": "Rocky Mountain Pies 8 in Pumpkin 22 oz, Apple or Peach Lattice 24 oz",
-   "price": "$5.49",
-   "sec": "D",
-   "kw": [
-    "peach"
-   ]
-  },
-  {
-   "name": "Pumpkin Seeds Roasted and Salted",
-   "price": "$2.99 lb",
-   "sec": "D",
-   "kw": [
-    "pumpkin seeds"
-   ]
-  },
-  {
-   "name": "Brown Onions",
-   "price": "49¢ lb",
+   "name": "Murcott Tangerines",
+   "price": "99¢ lb (Grown in California)",
    "sec": "P",
    "kw": [
-    "onion"
+    "tangerine",
+    "satsuma"
    ]
   },
   {
-   "name": "Mushroom 8 oz Pkg",
-   "price": "2 for $3",
+   "name": "Sweet Lemon",
+   "price": "$1.49 lb (Grown in California)",
    "sec": "P",
    "kw": [
-    "mushroom"
+    "sweet lemon",
+    "lemon"
    ]
   }
  ]

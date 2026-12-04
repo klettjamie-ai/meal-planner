@@ -2,19 +2,71 @@
  "store": "heb-austin",
  "name": "H-E-B Mueller",
  "city": "",
- "validFrom": "2026-11-27",
- "validTo": "2026-12-01",
- "source": "https://backflipp.wishabi.com/flipp/flyers/8234392?locale=en-us",
- "fetched": "2026-11-27",
- "updated": "2026-11-27T17:20:44Z",
+ "validFrom": "2026-12-02",
+ "validTo": "2026-12-08",
+ "source": "https://backflipp.wishabi.com/flipp/flyers/8239551?locale=en-us",
+ "fetched": "2026-12-04",
+ "updated": "2026-12-04T17:20:07Z",
  "items": [
   {
-   "name": "Pork Baby Back Ribs or St. Louis Style Pork Spareribs",
-   "price": "$2.77 lb",
+   "name": "Round Mangos, or H-E-B Texas Roots™ Russet Potatoes",
+   "price": "$1.97",
+   "sec": "P",
+   "kw": [
+    "mango",
+    "russet potato"
+   ]
+  },
+  {
+   "name": "H-E-B Simply Seasoned™ Texas Style BBQ Boneless Pork Loin or Ribeye Chops",
+   "price": "$3.99 lb",
    "sec": "M",
    "kw": [
-    "ribs",
-    "pork ribs"
+    "pork loin",
+    "pork chop"
+   ]
+  },
+  {
+   "name": "H-E-B Wild Caught Jumbo Texas Gulf Shrimp",
+   "price": "$8.97 lb",
+   "sec": "M",
+   "kw": [
+    "shrimp"
+   ]
+  },
+  {
+   "name": "Blackberries or Raspberries",
+   "price": "$1.97",
+   "sec": "P",
+   "kw": [
+    "blackberr",
+    "raspberr"
+   ]
+  },
+  {
+   "name": "FRESH! H-E-B Beef Shoulder Roast",
+   "price": "$4.99 lb",
+   "sec": "M",
+   "kw": [
+    "beef shoulder",
+    "chuck roast"
+   ]
+  },
+  {
+   "name": "Hill Country Fare Natural Chunk Cheese",
+   "price": "$2.99",
+   "sec": "D",
+   "kw": [
+    "cheese"
+   ]
+  },
+  {
+   "name": "YOUR CHOICE! H-E-B Organics® Gold Potatoes, or H-E-B Organics® Yellow Onions",
+   "price": "$2.47",
+   "sec": "P",
+   "kw": [
+    "potato",
+    "onion"
    ]
   },
   {
@@ -26,37 +78,27 @@
    ]
   },
   {
-   "name": "Jumbo Raw White Shrimp",
-   "price": "$6.97 lb",
+   "name": "FRESH! H-E-B Texas Style Beef Ribs, boneless shoulder, USDA Select, Texas-Size Pack",
+   "price": "$5.49 lb",
    "sec": "M",
    "kw": [
-    "shrimp"
+    "beef ribs"
    ]
   },
   {
-   "name": "Hill Country Fare Bar-B-Q Seasoned Chicken Leg Quarters, or Drumsticks",
-   "price": "$0.99 lb",
+   "name": "Hill Country Fare Bacon",
+   "price": "$6.00",
    "sec": "M",
    "kw": [
-    "chicken drumstick",
-    "chicken leg"
+    "bacon"
    ]
   },
   {
-   "name": "Guillermo's Hot Salsa, 14 oz., or JUMBO Avocados",
-   "price": "$1.97",
+   "name": "Apples",
+   "price": "$0.97",
    "sec": "P",
    "kw": [
-    "avocado"
-   ]
-  },
-  {
-   "name": "H-E-B Mini Seedless Cucumbers, 16 oz., or H-E-B Fresh Baby Carrots",
-   "price": "$1.47",
-   "sec": "P",
-   "kw": [
-    "cucumber",
-    "baby carrot"
+    "apple"
    ]
   }
  ]
