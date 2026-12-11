@@ -2,103 +2,77 @@
  "store": "heb-austin",
  "name": "H-E-B Mueller",
  "city": "",
- "validFrom": "2026-12-02",
- "validTo": "2026-12-08",
- "source": "https://backflipp.wishabi.com/flipp/flyers/8239551?locale=en-us",
- "fetched": "2026-12-04",
- "updated": "2026-12-04T17:20:07Z",
+ "validFrom": "2026-12-09",
+ "validTo": "2026-12-15",
+ "source": "https://backflipp.wishabi.com/flipp/flyers/8258645?locale=en-us",
+ "fetched": "2026-12-11",
+ "updated": "2026-12-11T17:20:35Z",
  "items": [
   {
-   "name": "Round Mangos, or H-E-B Texas Roots™ Russet Potatoes",
-   "price": "$1.97",
-   "sec": "P",
+   "name": "H-E-B Natural Boneless Skinless Chicken Breasts",
+   "price": "$3.99",
+   "sec": "M",
    "kw": [
-    "mango",
-    "russet potato"
+    "chicken breast"
    ]
   },
   {
-   "name": "H-E-B Simply Seasoned™ Texas Style BBQ Boneless Pork Loin or Ribeye Chops",
-   "price": "$3.99 lb",
+   "name": "H-E-B Boneless Thick Cut Pork Loin Chops or Pork Tenderloin",
+   "price": "$2.47",
    "sec": "M",
    "kw": [
     "pork loin",
-    "pork chop"
+    "pork tenderloin"
    ]
   },
   {
-   "name": "H-E-B Wild Caught Jumbo Texas Gulf Shrimp",
-   "price": "$8.97 lb",
+   "name": "H-E-B Natural Angus Ground Beef",
+   "price": "$5.99",
+   "sec": "M",
+   "kw": [
+    "ground beef"
+   ]
+  },
+  {
+   "name": "H-E-B Responsibly Raised Premium Norwegian Atlantic Salmon Fillets",
+   "price": "$10.97",
+   "sec": "M",
+   "kw": [
+    "salmon"
+   ]
+  },
+  {
+   "name": "Jumbo Raw White Shrimp",
+   "price": "$5.97",
    "sec": "M",
    "kw": [
     "shrimp"
    ]
   },
   {
-   "name": "Blackberries or Raspberries",
-   "price": "$1.97",
+   "name": "H-E-B Mini Seedless Cucumbers",
+   "price": "$1.47",
    "sec": "P",
    "kw": [
-    "blackberr",
-    "raspberr"
+    "cucumber"
    ]
   },
   {
-   "name": "FRESH! H-E-B Beef Shoulder Roast",
-   "price": "$4.99 lb",
-   "sec": "M",
-   "kw": [
-    "beef shoulder",
-    "chuck roast"
-   ]
-  },
-  {
-   "name": "Hill Country Fare Natural Chunk Cheese",
-   "price": "$2.99",
-   "sec": "D",
-   "kw": [
-    "cheese"
-   ]
-  },
-  {
-   "name": "YOUR CHOICE! H-E-B Organics® Gold Potatoes, or H-E-B Organics® Yellow Onions",
-   "price": "$2.47",
-   "sec": "P",
-   "kw": [
-    "potato",
-    "onion"
-   ]
-  },
-  {
-   "name": "Texas Catfish Fillets",
-   "price": "$6.97 lb",
-   "sec": "M",
-   "kw": [
-    "catfish"
-   ]
-  },
-  {
-   "name": "FRESH! H-E-B Texas Style Beef Ribs, boneless shoulder, USDA Select, Texas-Size Pack",
-   "price": "$5.49 lb",
-   "sec": "M",
-   "kw": [
-    "beef ribs"
-   ]
-  },
-  {
-   "name": "Hill Country Fare Bacon",
-   "price": "$6.00",
-   "sec": "M",
-   "kw": [
-    "bacon"
-   ]
-  },
-  {
-   "name": "Apples",
+   "name": "Bosc Pears or Large Navel Oranges",
    "price": "$0.97",
    "sec": "P",
    "kw": [
-    "apple"
+    "pear",
+    "orange"
+   ]
+  },
+  {
+   "name": "Campari Tomatoes 16 oz. or H-E-B Broccoli Florets 12 oz.",
+   "price": "$1.97",
+   "sec": "P",
+   "kw": [
+    "tomato",
+    "broccoli"
    ]
   }
  ]

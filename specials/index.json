@@ -1,24 +1,24 @@
 {
  "version": 1,
- "updated": "2026-12-04T17:20:07Z",
+ "updated": "2026-12-11T17:20:39Z",
  "stores": {
   "heb-austin": {
    "name": "H-E-B Mueller",
    "city": "",
-   "validFrom": "2026-12-02",
-   "validTo": "2026-12-08",
-   "items": 11,
-   "updated": "2026-12-04T17:20:07Z",
-   "source": "https://backflipp.wishabi.com/flipp/flyers/8239551?locale=en-us",
+   "validFrom": "2026-12-09",
+   "validTo": "2026-12-15",
+   "items": 8,
+   "updated": "2026-12-11T17:20:35Z",
+   "source": "https://backflipp.wishabi.com/flipp/flyers/8258645?locale=en-us",
    "file": "heb-austin.json"
   },
   "superking-culvercity": {
    "name": "Super King Markets",
    "city": "Culver City, CA",
-   "validFrom": "2026-11-30",
-   "validTo": "2026-12-06",
-   "items": 26,
-   "updated": "2026-12-04T17:19:35Z",
+   "validFrom": "2026-12-07",
+   "validTo": "2026-12-13",
+   "items": 34,
+   "updated": "2026-12-11T17:20:35Z",
    "source": "https://www.superkingmarkets.com/weekly-ad",
    "file": "superking-culvercity.json"
   }

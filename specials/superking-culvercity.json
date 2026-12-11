@@ -2,112 +2,127 @@
  "store": "superking-culvercity",
  "name": "Super King Markets",
  "city": "Culver City, CA",
- "validFrom": "2026-11-30",
- "validTo": "2026-12-06",
+ "validFrom": "2026-12-07",
+ "validTo": "2026-12-13",
  "source": "https://www.superkingmarkets.com/weekly-ad",
- "fetched": "2026-12-04",
- "updated": "2026-12-04T17:19:35Z",
+ "fetched": "2026-12-11",
+ "updated": "2026-12-11T17:20:35Z",
  "items": [
   {
-   "name": "Vital Farms Organic Pasture Raised Large Grade A Eggs Dozen",
-   "price": "$6.99",
-   "sec": "D",
-   "kw": [
-    "eggs"
-   ]
-  },
-  {
-   "name": "Pistachios Roasted and Salted",
-   "price": "$4.99 lb",
-   "sec": "G",
-   "kw": [
-    "pistachio"
-   ]
-  },
-  {
-   "name": "Lombardi Grapeseed, Avocado or Extra Virgin Olive Oil Blend 2 Ltr",
-   "price": "$5.99",
+   "name": "Large Avocados",
+   "price": "79¢",
    "sec": "P",
    "kw": [
-    "avocado",
-    "olive oil"
+    "avocado"
    ]
   },
   {
-   "name": "Essential Everyday Tomato Sauce Regular or No Salt 8 oz",
-   "price": "49¢",
+   "name": "Persian Cucumbers",
+   "price": "69¢ lb",
    "sec": "P",
    "kw": [
-    "tomato"
+    "persian cucumber"
    ]
   },
   {
-   "name": "De Cecco Pasta 16 oz Selected Varieties",
-   "price": "2 for $4 (single unit $2.99 ea; must buy 2)",
-   "sec": "G",
-   "kw": [
-    "pasta"
-   ]
-  },
-  {
-   "name": "Carbone Pasta Sauce 24 oz Selected Varieties",
-   "price": "$5.99",
-   "sec": "G",
-   "kw": [
-    "pasta"
-   ]
-  },
-  {
-   "name": "Al Mashrek Green Olives With Thyme or Lemon 1700 Grams",
-   "price": "$7.49",
-   "sec": "P",
-   "kw": [
-    "lemon"
-   ]
-  },
-  {
-   "name": "Bettino Jasmine Rice 5 lb or Lombardi Organic Apple Cider Vinegar 1 Ltr",
-   "price": "$3.49",
-   "sec": "G",
-   "kw": [
-    "white rice"
-   ]
-  },
-  {
-   "name": "Mott's Clamato Tomato Cocktail 64 oz",
-   "price": "$3.99",
-   "sec": "P",
-   "kw": [
-    "tomato"
-   ]
-  },
-  {
-   "name": "Pork Leg Roast",
-   "price": "$1.49 lb",
+   "name": "Beef Sirloin Tip Roast or Steak",
+   "price": "$5.99 lb (USDA Choice)",
    "sec": "M",
    "kw": [
-    "pork leg"
+    "sirloin"
    ]
   },
   {
-   "name": "Chicken Breast Bone In",
-   "price": "$1.69 lb",
+   "name": "Boneless Chicken Breast",
+   "price": "$2.49 lb",
    "sec": "M",
    "kw": [
     "chicken breast"
    ]
   },
   {
-   "name": "Lamb Shanks",
-   "price": "$5.99 lb",
-   "sec": "M",
+   "name": "Guerrero Corn Tortillas White or Yellow 80 ct or Mission Estilo Casero 70 ct",
+   "price": "$2.99 (must buy 2; single unit $3.49 ea)",
+   "sec": "B",
    "kw": [
-    "lamb shank"
+    "corn tortilla"
    ]
   },
   {
-   "name": "Pork Loin Chops Center Cut or Stew Meat",
-   "price": "$2.99 lb",
+   "name": "Walnuts Halves and Pieces",
+   "price": "$3.99 lb",
+   "sec": "G",
+   "kw": [
+    "walnut"
+   ]
+  },
+  {
+   "name": "Khazana Sella Basmati Rice 10 lb or Alpine Cuisine Dutch Oven 4 Qt",
+   "price": "$12.99",
+   "sec": "G",
+   "kw": [
+    "white rice"
+   ]
+  },
+  {
+   "name": "Zergüt Cabbage Leaves 51.8 oz",
+   "price": "$5.99",
+   "sec": "G",
+   "kw": [
+    "cabbage"
+   ]
+  },
+  {
+   "name": "Bettino Organic Sunflower Oil 2 Ltr, Graza Frizzle Olive Oil or Sizzle Extra Virgin Olive Oil 25.3 oz",
+   "price": "$8.99",
+   "sec": "G",
+   "kw": [
+    "olive oil"
+   ]
+  },
+  {
+   "name": "Prego Pasta Sauce 24 oz Selected Varieties",
+   "price": "$1.99",
+   "sec": "G",
+   "kw": [
+    "pasta"
+   ]
+  },
+  {
+   "name": "La Moderna Pasta 7 oz Selected Varieties",
+   "price": "6 for $2 (must buy 6; single unit 39¢ ea)",
+   "sec": "G",
+   "kw": [
+    "pasta"
+   ]
+  },
+  {
+   "name": "Lawry's Garlic Salt 11 oz, Seasoning Salt 16 oz or McCormick Ground Black Pepper 3 oz",
+   "price": "2 for $7",
+   "sec": "P",
+   "kw": [
+    "garlic"
+   ]
+  },
+  {
+   "name": "Chicken Wings",
+   "price": "$2.49 lb",
+   "sec": "M",
+   "kw": [
+    "chicken wing"
+   ]
+  },
+  {
+   "name": "Pork Leg Roast or Picnic",
+   "price": "$1.69 lb",
+   "sec": "M",
+   "kw": [
+    "pork leg"
+   ]
+  },
+  {
+   "name": "Pork Stew Meat or Leg Roast Boneless",
+   "price": "$2.49 lb",
    "sec": "M",
    "kw": [
     "stew meat",
@@ -115,11 +130,12 @@
    ]
   },
   {
-   "name": "Ground Beef 73 % Lean or Diced Steak Taco Meat",
-   "price": "$5.99 lb",
+   "name": "Beef Stew Meat or Diced Steak Taco Meat",
+   "price": "$5.99 lb (USDA Choice)",
    "sec": "M",
    "kw": [
-    "ground beef"
+    "stew meat",
+    "chuck"
    ]
   },
   {
@@ -131,55 +147,48 @@
    ]
   },
   {
-   "name": "Chicken Thighs or Whole Legs",
-   "price": "$1.49 lb",
+   "name": "Salmon Fillet or SK Peeled & Deveined Raw Shrimp 13/15 ct 2 lb Bag",
+   "price": "$9.99 lb",
    "sec": "M",
    "kw": [
-    "chicken thigh"
+    "salmon",
+    "shrimp"
    ]
   },
   {
-   "name": "Salmon Steak",
-   "price": "$6.99 lb",
-   "sec": "M",
-   "kw": [
-    "salmon"
-   ]
-  },
-  {
-   "name": "Tilapia Fillet",
-   "price": "$2.99 lb",
-   "sec": "M",
-   "kw": [
-    "tilapia"
-   ]
-  },
-  {
-   "name": "SK Imitation Crab Meat 2 lb pk or Whole Cleaned Tilapia",
-   "price": "$2.49 lb",
-   "sec": "M",
-   "kw": [
-    "tilapia"
-   ]
-  },
-  {
-   "name": "Head on Raw Shrimp 30/40 ct 4 lb Box",
-   "price": "$3.99 lb",
+   "name": "Headless Raw Shrimp 16/20 ct 4 lb Box",
+   "price": "$5.49 lb",
    "sec": "M",
    "kw": [
     "shrimp"
    ]
   },
   {
-   "name": "Valbreso French Feta 400 Grams",
-   "price": "$7.99",
+   "name": "Chobani Greek Yogurt 5.3 oz Selected Varieties",
+   "price": "99¢",
    "sec": "D",
    "kw": [
-    "feta"
+    "greek yogurt"
    ]
   },
   {
-   "name": "Cacique Queso Fresco 10 oz, Crema Salvadorena or Agria 15 oz",
+   "name": "Chobani Regular Greek or Zero Sugar Greek Yogurt 4 pk 5.3 oz Selected Varieties",
+   "price": "$3.99",
+   "sec": "D",
+   "kw": [
+    "greek yogurt"
+   ]
+  },
+  {
+   "name": "Chobani 20 Gram Protein Yogurt Cups 6.7 oz Selected Varieties",
+   "price": "4 for $5",
+   "sec": "D",
+   "kw": [
+    "protein yogurt"
+   ]
+  },
+  {
+   "name": "Cacique Ranchero Queso Fresco 10 oz, Cacique Crema Mexicana, or Crema Con Sal 15 oz",
    "price": "2 for $5",
    "sec": "D",
    "kw": [
@@ -188,24 +197,72 @@
    ]
   },
   {
-   "name": "Domestic Feta Cheese or Serv-Rite Bar'M Smoked Pit Ham",
-   "price": "$3.49 lb",
+   "name": "Greek Feta Cheese or Serv-Rite Bar'M Smoked Virginia Ham",
+   "price": "$3.99 lb",
    "sec": "D",
    "kw": [
     "feta"
    ]
   },
   {
-   "name": "El Mexicano Fresco Cheese or Oaxaca String Cheese",
-   "price": "$4.99 lb",
+   "name": "El Mexicano San Juan Queso Double Crema or Corval Lacteoso Oaxaca Cheese",
+   "price": "$4.49 lb",
+   "sec": "D",
+   "kw": [
+    "crema"
+   ]
+  },
+  {
+   "name": "Imported Citterio Mortadella With Pistachios or Belgioioso Parmigiano Cheese",
+   "price": "$5.99 lb",
+   "sec": "D",
+   "kw": [
+    "pistachio"
+   ]
+  },
+  {
+   "name": "Alef Ham Bologna or Karoun Jumbo String Cheese",
+   "price": "$6.99 lb",
    "sec": "D",
    "kw": [
     "string cheese"
    ]
   },
   {
-   "name": "Murcott Tangerines",
-   "price": "99¢ lb (Grown in California)",
+   "name": "Imported Italian Prosciutto or Columbus Dry Salami",
+   "price": "$9.99 lb",
+   "sec": "D",
+   "kw": [
+    "prosciutto"
+   ]
+  },
+  {
+   "name": "Kretschmar Sun Dried Tomato Turkey Breast or Almas Halal Italian Style Beef Mortadella",
+   "price": "$7.99 lb",
+   "sec": "D",
+   "kw": [
+    "tomato"
+   ]
+  },
+  {
+   "name": "SK Mini Orejas 16 ct, Cocaditas 14 ct or Muffins Honey Raisin Bran, Blueberry, Banana Nut or Double Chocolate Chip 16 oz",
+   "price": "$4.49",
+   "sec": "D",
+   "kw": [
+    "honey"
+   ]
+  },
+  {
+   "name": "Pumpkin Seeds Roasted and Salted",
+   "price": "$2.99 lb",
+   "sec": "D",
+   "kw": [
+    "pumpkin seeds"
+   ]
+  },
+  {
+   "name": "Satsuma Tangerines",
+   "price": "$1.29 lb (Grown in California)",
    "sec": "P",
    "kw": [
     "tangerine",
@@ -213,12 +270,19 @@
    ]
   },
   {
-   "name": "Sweet Lemon",
-   "price": "$1.49 lb (Grown in California)",
+   "name": "Mexican Green Onions",
+   "price": "49¢",
    "sec": "P",
    "kw": [
-    "sweet lemon",
-    "lemon"
+    "onion"
+   ]
+  },
+  {
+   "name": "Red Onions",
+   "price": "49¢ lb",
+   "sec": "P",
+   "kw": [
+    "onion"
    ]
   }
  ]
