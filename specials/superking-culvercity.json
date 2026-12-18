@@ -2,116 +2,12 @@
  "store": "superking-culvercity",
  "name": "Super King Markets",
  "city": "Culver City, CA",
- "validFrom": "2026-12-07",
- "validTo": "2026-12-13",
+ "validFrom": "2026-12-14",
+ "validTo": "2026-12-20",
  "source": "https://www.superkingmarkets.com/weekly-ad",
- "fetched": "2026-12-11",
- "updated": "2026-12-11T17:20:35Z",
+ "fetched": "2026-12-18",
+ "updated": "2026-12-18T17:25:31Z",
  "items": [
-  {
-   "name": "Large Avocados",
-   "price": "79¢",
-   "sec": "P",
-   "kw": [
-    "avocado"
-   ]
-  },
-  {
-   "name": "Persian Cucumbers",
-   "price": "69¢ lb",
-   "sec": "P",
-   "kw": [
-    "persian cucumber"
-   ]
-  },
-  {
-   "name": "Beef Sirloin Tip Roast or Steak",
-   "price": "$5.99 lb (USDA Choice)",
-   "sec": "M",
-   "kw": [
-    "sirloin"
-   ]
-  },
-  {
-   "name": "Boneless Chicken Breast",
-   "price": "$2.49 lb",
-   "sec": "M",
-   "kw": [
-    "chicken breast"
-   ]
-  },
-  {
-   "name": "Guerrero Corn Tortillas White or Yellow 80 ct or Mission Estilo Casero 70 ct",
-   "price": "$2.99 (must buy 2; single unit $3.49 ea)",
-   "sec": "B",
-   "kw": [
-    "corn tortilla"
-   ]
-  },
-  {
-   "name": "Walnuts Halves and Pieces",
-   "price": "$3.99 lb",
-   "sec": "G",
-   "kw": [
-    "walnut"
-   ]
-  },
-  {
-   "name": "Khazana Sella Basmati Rice 10 lb or Alpine Cuisine Dutch Oven 4 Qt",
-   "price": "$12.99",
-   "sec": "G",
-   "kw": [
-    "white rice"
-   ]
-  },
-  {
-   "name": "Zergüt Cabbage Leaves 51.8 oz",
-   "price": "$5.99",
-   "sec": "G",
-   "kw": [
-    "cabbage"
-   ]
-  },
-  {
-   "name": "Bettino Organic Sunflower Oil 2 Ltr, Graza Frizzle Olive Oil or Sizzle Extra Virgin Olive Oil 25.3 oz",
-   "price": "$8.99",
-   "sec": "G",
-   "kw": [
-    "olive oil"
-   ]
-  },
-  {
-   "name": "Prego Pasta Sauce 24 oz Selected Varieties",
-   "price": "$1.99",
-   "sec": "G",
-   "kw": [
-    "pasta"
-   ]
-  },
-  {
-   "name": "La Moderna Pasta 7 oz Selected Varieties",
-   "price": "6 for $2 (must buy 6; single unit 39¢ ea)",
-   "sec": "G",
-   "kw": [
-    "pasta"
-   ]
-  },
-  {
-   "name": "Lawry's Garlic Salt 11 oz, Seasoning Salt 16 oz or McCormick Ground Black Pepper 3 oz",
-   "price": "2 for $7",
-   "sec": "P",
-   "kw": [
-    "garlic"
-   ]
-  },
-  {
-   "name": "Chicken Wings",
-   "price": "$2.49 lb",
-   "sec": "M",
-   "kw": [
-    "chicken wing"
-   ]
-  },
   {
    "name": "Pork Leg Roast or Picnic",
    "price": "$1.69 lb",
@@ -121,16 +17,65 @@
    ]
   },
   {
-   "name": "Pork Stew Meat or Leg Roast Boneless",
-   "price": "$2.49 lb",
-   "sec": "M",
+   "name": "Mozzarella Cheese or Pepper Jack Cheese",
+   "price": "$2.99 lb",
+   "sec": "D",
    "kw": [
-    "stew meat",
-    "chuck"
+    "mozzarella",
+    "pepper jack"
    ]
   },
   {
-   "name": "Beef Stew Meat or Diced Steak Taco Meat",
+   "name": "Zergut Puff Pastry Squares 8 ct or Indo European Fillo Dough, Kataifi 16 oz",
+   "price": "$2.99",
+   "sec": "G",
+   "kw": [
+    "fillo"
+   ]
+  },
+  {
+   "name": "Royal Basmati Rice 10 lb or Alpine Cuisine Fry Pans 7 in and 8.5 in",
+   "price": "$9.99",
+   "sec": "G",
+   "kw": [
+    "white rice"
+   ]
+  },
+  {
+   "name": "Tazah Vermicelli 450 g, Fava Beans 16 oz, Garbanzo Beans 14 oz or Fava Beans Lebanese Recipe 16 oz",
+   "price": "4 for $5",
+   "sec": "G",
+   "kw": [
+    "fava"
+   ]
+  },
+  {
+   "name": "Tazah Tomato Paste 640 g, Lebanese Tahini 16 oz or Stuffed Grapeleaves 400 g",
+   "price": "$2.99",
+   "sec": "P",
+   "kw": [
+    "tomato paste",
+    "pepper paste",
+    "tahini"
+   ]
+  },
+  {
+   "name": "Tazah Syrian Breadsticks 454 g, Amardeen Paste 400 g or Mild Pepper Paste 600 g",
+   "price": "$3.99",
+   "sec": "B",
+   "kw": [
+    "tomato paste",
+    "pepper paste"
+   ]
+  },
+  {
+   "name": "El Mexicano Saladitas 13.83 oz or Maria Cookie Box 19.75 oz",
+   "price": "$1.79",
+   "sec": "P",
+   "kw": []
+  },
+  {
+   "name": "Beef for Shredding or Stew Meat",
    "price": "$5.99 lb (USDA Choice)",
    "sec": "M",
    "kw": [
@@ -139,16 +84,16 @@
    ]
   },
   {
-   "name": "Pork Short Ribs or Riblets",
-   "price": "$3.49 lb",
+   "name": "Chicken Breast Milanesa or Steak Regular or Marinated",
+   "price": "$2.69 lb",
    "sec": "M",
    "kw": [
-    "flanken"
+    "chicken breast"
    ]
   },
   {
-   "name": "Salmon Fillet or SK Peeled & Deveined Raw Shrimp 13/15 ct 2 lb Bag",
-   "price": "$9.99 lb",
+   "name": "Salmon Steak or SK Peeled & Deveined Raw Shrimp 41/50 ct 2 lb Bag",
+   "price": "$6.99 lb",
    "sec": "M",
    "kw": [
     "salmon",
@@ -156,39 +101,54 @@
    ]
   },
   {
-   "name": "Headless Raw Shrimp 16/20 ct 4 lb Box",
-   "price": "$5.49 lb",
+   "name": "SK Tilapia Fillet 5 lb Bag",
+   "price": "$3.49 lb",
+   "sec": "M",
+   "kw": [
+    "tilapia"
+   ]
+  },
+  {
+   "name": "Headless Raw Shrimp 36/40 ct 4 lb Box",
+   "price": "$4.69 lb",
    "sec": "M",
    "kw": [
     "shrimp"
    ]
   },
   {
-   "name": "Chobani Greek Yogurt 5.3 oz Selected Varieties",
-   "price": "99¢",
-   "sec": "D",
+   "name": "SK Imitation Crab Meat 2 lb pk or Whole Cleaned Tilapia",
+   "price": "$2.69 lb",
+   "sec": "M",
    "kw": [
-    "greek yogurt"
+    "tilapia"
    ]
   },
   {
-   "name": "Chobani Regular Greek or Zero Sugar Greek Yogurt 4 pk 5.3 oz Selected Varieties",
+   "name": "Joseph Farms Mozzarella, Monterey Jack Cheese Blocks or Shredded Cheese 2 lb",
+   "price": "$7.99",
+   "sec": "D",
+   "kw": [
+    "mozzarella",
+    "monterey jack"
+   ]
+  },
+  {
+   "name": "Nanka Egg Roll Skin 24 oz, Finlandia Butter Unsalted 8 oz or Fresh n' Nova Hummus Dressings 12 oz Selected Varieties",
    "price": "$3.99",
    "sec": "D",
-   "kw": [
-    "greek yogurt"
-   ]
+   "kw": []
   },
   {
-   "name": "Chobani 20 Gram Protein Yogurt Cups 6.7 oz Selected Varieties",
-   "price": "4 for $5",
+   "name": "Sadaf Frozen Double Peeled Fava 14 oz or Nanka Wonton or Gyoza Skin 10 to 12 oz",
+   "price": "$1.99",
    "sec": "D",
    "kw": [
-    "protein yogurt"
+    "fava"
    ]
   },
   {
-   "name": "Cacique Ranchero Queso Fresco 10 oz, Cacique Crema Mexicana, or Crema Con Sal 15 oz",
+   "name": "El Mexicano Queso Fresco Casero or Cremoso 10 oz, Crema Mexicana or Salvadorena 15 oz",
    "price": "2 for $5",
    "sec": "D",
    "kw": [
@@ -197,92 +157,59 @@
    ]
   },
   {
-   "name": "Greek Feta Cheese or Serv-Rite Bar'M Smoked Virginia Ham",
-   "price": "$3.99 lb",
+   "name": "Domestic Feta Cheese or Aiello Large Whole Black Low Salt Olives",
+   "price": "$3.49 lb",
    "sec": "D",
    "kw": [
     "feta"
    ]
   },
   {
-   "name": "El Mexicano San Juan Queso Double Crema or Corval Lacteoso Oaxaca Cheese",
+   "name": "El Mexicano Panela Cheese or Oaxaca String Cheese",
    "price": "$4.49 lb",
-   "sec": "D",
-   "kw": [
-    "crema"
-   ]
-  },
-  {
-   "name": "Imported Citterio Mortadella With Pistachios or Belgioioso Parmigiano Cheese",
-   "price": "$5.99 lb",
-   "sec": "D",
-   "kw": [
-    "pistachio"
-   ]
-  },
-  {
-   "name": "Alef Ham Bologna or Karoun Jumbo String Cheese",
-   "price": "$6.99 lb",
    "sec": "D",
    "kw": [
     "string cheese"
    ]
   },
   {
-   "name": "Imported Italian Prosciutto or Columbus Dry Salami",
-   "price": "$9.99 lb",
+   "name": "Monte Bakery Italian Ciabatta 14 to 16 oz, Sandwich Bread 16 oz or SK Baguette 14 oz",
+   "price": "$2.99",
    "sec": "D",
    "kw": [
-    "prosciutto"
+    "ciabatta"
    ]
   },
   {
-   "name": "Kretschmar Sun Dried Tomato Turkey Breast or Almas Halal Italian Style Beef Mortadella",
-   "price": "$7.99 lb",
+   "name": "Guerrero White Corn Tortillas 100 ct",
+   "price": "$3.99",
    "sec": "D",
    "kw": [
-    "tomato"
+    "corn tortilla"
    ]
   },
   {
-   "name": "SK Mini Orejas 16 ct, Cocaditas 14 ct or Muffins Honey Raisin Bran, Blueberry, Banana Nut or Double Chocolate Chip 16 oz",
-   "price": "$4.49",
-   "sec": "D",
-   "kw": [
-    "honey"
-   ]
-  },
-  {
-   "name": "Pumpkin Seeds Roasted and Salted",
-   "price": "$2.99 lb",
-   "sec": "D",
-   "kw": [
-    "pumpkin seeds"
-   ]
-  },
-  {
-   "name": "Satsuma Tangerines",
-   "price": "$1.29 lb (Grown in California)",
-   "sec": "P",
-   "kw": [
-    "tangerine",
-    "satsuma"
-   ]
-  },
-  {
-   "name": "Mexican Green Onions",
-   "price": "49¢",
-   "sec": "P",
-   "kw": [
-    "onion"
-   ]
-  },
-  {
-   "name": "Red Onions",
+   "name": "Brown Onions",
    "price": "49¢ lb",
    "sec": "P",
    "kw": [
     "onion"
+   ]
+  },
+  {
+   "name": "Green Cabbage",
+   "price": "69¢ lb",
+   "sec": "P",
+   "kw": [
+    "cabbage"
+   ]
+  },
+  {
+   "name": "Mushroom 8 oz Pkg",
+   "price": "2 for $3",
+   "sec": "P",
+   "kw": [
+    "mushroom"
    ]
   }
  ]

@@ -2,77 +2,95 @@
  "store": "heb-austin",
  "name": "H-E-B Mueller",
  "city": "",
- "validFrom": "2026-12-09",
- "validTo": "2026-12-15",
- "source": "https://backflipp.wishabi.com/flipp/flyers/8258645?locale=en-us",
- "fetched": "2026-12-11",
- "updated": "2026-12-11T17:20:35Z",
+ "validFrom": "2026-12-16",
+ "validTo": "2026-12-24",
+ "source": "https://backflipp.wishabi.com/flipp/flyers/8278653?locale=en-us",
+ "fetched": "2026-12-18",
+ "updated": "2026-12-18T17:26:11Z",
  "items": [
   {
-   "name": "H-E-B Natural Boneless Skinless Chicken Breasts",
-   "price": "$3.99",
-   "sec": "M",
+   "name": "Yellow Onions or H-E-B Texas Roots Russet Potatoes",
+   "price": "$1.47 ea",
+   "sec": "P",
    "kw": [
-    "chicken breast"
+    "onion",
+    "=potato"
    ]
   },
   {
-   "name": "H-E-B Boneless Thick Cut Pork Loin Chops or Pork Tenderloin",
-   "price": "$2.47",
-   "sec": "M",
+   "name": "Apples (sold by the lb.) or Jumbo Pineapple (sold by ea.)",
+   "price": "$0.97",
+   "sec": "P",
    "kw": [
-    "pork loin",
-    "pork tenderloin"
+    "=apple",
+    "pineapple"
    ]
   },
   {
-   "name": "H-E-B Natural Angus Ground Beef",
-   "price": "$5.99",
-   "sec": "M",
+   "name": "H-E-B Navel Oranges, 4 lb bag",
+   "price": "$2.97 ea",
+   "sec": "P",
    "kw": [
-    "ground beef"
+    "orange"
    ]
   },
   {
-   "name": "H-E-B Responsibly Raised Premium Norwegian Atlantic Salmon Fillets",
-   "price": "$10.97",
-   "sec": "M",
+   "name": "Brussels Sprouts 1 lb bag (sold by ea.) or Green Beans (sold by the lb.)",
+   "price": "$1.47",
+   "sec": "P",
    "kw": [
-    "salmon"
+    "brussels",
+    "green bean"
    ]
   },
   {
-   "name": "Jumbo Raw White Shrimp",
-   "price": "$5.97",
+   "name": "Hill Country Fare Chicken Drumsticks or Thighs, value pack",
+   "price": "99¢ lb",
+   "sec": "M",
+   "kw": [
+    "drumstick",
+    "chicken thigh"
+   ]
+  },
+  {
+   "name": "Boston Butt Pork Roast, bone-in",
+   "price": "$1.49 lb",
+   "sec": "M",
+   "kw": [
+    "boston butt",
+    "pork roast"
+   ]
+  },
+  {
+   "name": "Texas Catfish Fillets",
+   "price": "$6.97 lb",
+   "sec": "M",
+   "kw": [
+    "catfish"
+   ]
+  },
+  {
+   "name": "Jumbo Raw White Shrimp, 16-20 ct per pound",
+   "price": "$6.97 lb",
    "sec": "M",
    "kw": [
     "shrimp"
    ]
   },
   {
-   "name": "H-E-B Mini Seedless Cucumbers",
-   "price": "$1.47",
-   "sec": "P",
+   "name": "Beef Ribeye Roast, bone-in, USDA Choice",
+   "price": "$9.99 lb",
+   "sec": "M",
    "kw": [
-    "cucumber"
+    "ribeye"
    ]
   },
   {
-   "name": "Bosc Pears or Large Navel Oranges",
-   "price": "$0.97",
-   "sec": "P",
+   "name": "H-E-B Prime 1 Beef Ribeye Roast, USDA Prime, or Natural Angus Beef Ribeye Roast",
+   "price": "$17.99 lb",
+   "sec": "M",
    "kw": [
-    "pear",
-    "orange"
-   ]
-  },
-  {
-   "name": "Campari Tomatoes 16 oz. or H-E-B Broccoli Florets 12 oz.",
-   "price": "$1.97",
-   "sec": "P",
-   "kw": [
-    "tomato",
-    "broccoli"
+    "ribeye"
    ]
   }
  ]
