@@ -2,80 +2,119 @@
  "store": "superking-culvercity",
  "name": "Super King Markets",
  "city": "Culver City, CA",
- "validFrom": "2026-12-14",
- "validTo": "2026-12-20",
+ "validFrom": "2026-12-21",
+ "validTo": "2026-12-27",
  "source": "https://www.superkingmarkets.com/weekly-ad",
- "fetched": "2026-12-18",
- "updated": "2026-12-18T17:25:31Z",
+ "fetched": "2026-12-25",
+ "updated": "2026-12-25T17:21:51Z",
  "items": [
   {
+   "name": "Large Avocados",
+   "price": "79¢ lb",
+   "sec": "P",
+   "kw": [
+    "avocado"
+   ]
+  },
+  {
    "name": "Pork Leg Roast or Picnic",
-   "price": "$1.69 lb",
+   "price": "$1.29 lb",
    "sec": "M",
    "kw": [
     "pork leg"
    ]
   },
   {
-   "name": "Mozzarella Cheese or Pepper Jack Cheese",
-   "price": "$2.99 lb",
+   "name": "Large Eggs 20 ct Grade AA",
+   "price": "2 for $5 (must buy 2; single unit $2.99 ea)",
    "sec": "D",
    "kw": [
-    "mozzarella",
-    "pepper jack"
+    "eggs"
    ]
   },
   {
-   "name": "Zergut Puff Pastry Squares 8 ct or Indo European Fillo Dough, Kataifi 16 oz",
-   "price": "$2.99",
+   "name": "Cashews Roasted and Salted or Raw",
+   "price": "$4.99 lb",
    "sec": "G",
    "kw": [
-    "fillo"
+    "cashew"
    ]
   },
   {
-   "name": "Royal Basmati Rice 10 lb or Alpine Cuisine Fry Pans 7 in and 8.5 in",
-   "price": "$9.99",
-   "sec": "G",
+   "name": "Royal Chef's Secret Basmati Rice 10 lb",
+   "price": "$9.99 (limit 3; after limit $11.99 ea)",
+   "sec": "P",
    "kw": [
     "white rice"
    ]
   },
   {
-   "name": "Tazah Vermicelli 450 g, Fava Beans 16 oz, Garbanzo Beans 14 oz or Fava Beans Lebanese Recipe 16 oz",
+   "name": "Barilla Pasta Selected Varieties 16 oz",
    "price": "4 for $5",
+   "sec": "G",
+   "kw": [
+    "pasta"
+   ]
+  },
+  {
+   "name": "Yergat Grapeleaves 16 oz or California Rose Calrose Rice 15 lb",
+   "price": "$7.99",
+   "sec": "P",
+   "kw": [
+    "white rice"
+   ]
+  },
+  {
+   "name": "Al Nour Extra Virgin Olive Oil 2.8 Ltr",
+   "price": "$17.99",
+   "sec": "G",
+   "kw": [
+    "olive oil"
+   ]
+  },
+  {
+   "name": "Super Lucky Jasmine Rice 5 lb",
+   "price": "$5.49",
+   "sec": "P",
+   "kw": [
+    "white rice"
+   ]
+  },
+  {
+   "name": "Sadaf Lemon, Lime Juice 32 oz or Pomegranate Molasses 10 oz",
+   "price": "2 for $5",
+   "sec": "P",
+   "kw": [
+    "lime",
+    "lemon"
+   ]
+  },
+  {
+   "name": "Al Shifa Pure Honey 500 Grams",
+   "price": "$5.99",
+   "sec": "G",
+   "kw": [
+    "honey"
+   ]
+  },
+  {
+   "name": "California Garden Fava Beans 16 oz",
+   "price": "99¢",
    "sec": "G",
    "kw": [
     "fava"
    ]
   },
   {
-   "name": "Tazah Tomato Paste 640 g, Lebanese Tahini 16 oz or Stuffed Grapeleaves 400 g",
-   "price": "$2.99",
+   "name": "Egypt's Best Rice 10 lb",
+   "price": "$9.99",
    "sec": "P",
    "kw": [
-    "tomato paste",
-    "pepper paste",
-    "tahini"
+    "white rice"
    ]
   },
   {
-   "name": "Tazah Syrian Breadsticks 454 g, Amardeen Paste 400 g or Mild Pepper Paste 600 g",
-   "price": "$3.99",
-   "sec": "B",
-   "kw": [
-    "tomato paste",
-    "pepper paste"
-   ]
-  },
-  {
-   "name": "El Mexicano Saladitas 13.83 oz or Maria Cookie Box 19.75 oz",
-   "price": "$1.79",
-   "sec": "P",
-   "kw": []
-  },
-  {
-   "name": "Beef for Shredding or Stew Meat",
+   "name": "Beef Chuck Tender Roast or Stew Meat",
    "price": "$5.99 lb (USDA Choice)",
    "sec": "M",
    "kw": [
@@ -84,16 +123,48 @@
    ]
   },
   {
-   "name": "Chicken Breast Milanesa or Steak Regular or Marinated",
-   "price": "$2.69 lb",
+   "name": "Boneless Chicken Breast or Cornish Game Hens",
+   "price": "$2.49 lb",
    "sec": "M",
    "kw": [
     "chicken breast"
    ]
   },
   {
-   "name": "Salmon Steak or SK Peeled & Deveined Raw Shrimp 41/50 ct 2 lb Bag",
+   "name": "Beef Shanks or Meaty Back Ribs",
+   "price": "$4.49 lb",
+   "sec": "M",
+   "kw": [
+    "beef shank"
+   ]
+  },
+  {
+   "name": "Ground Beef 73% Lean or Diced Steak Taco Meat Regular or Marinated",
+   "price": "$5.99 lb",
+   "sec": "M",
+   "kw": [
+    "ground beef"
+   ]
+  },
+  {
+   "name": "Lamb Shanks",
    "price": "$6.99 lb",
+   "sec": "M",
+   "kw": [
+    "lamb shank"
+   ]
+  },
+  {
+   "name": "Headless Raw Shrimp 16/20 ct 4 lb Box",
+   "price": "$5.99 lb",
+   "sec": "M",
+   "kw": [
+    "shrimp"
+   ]
+  },
+  {
+   "name": "Salmon Fillet or SK Argentinian Wild Peeled & Deveined Shrimp 16/20 ct 2 lb Bag",
+   "price": "$10.99 lb",
    "sec": "M",
    "kw": [
     "salmon",
@@ -101,54 +172,16 @@
    ]
   },
   {
-   "name": "SK Tilapia Fillet 5 lb Bag",
-   "price": "$3.49 lb",
-   "sec": "M",
-   "kw": [
-    "tilapia"
-   ]
-  },
-  {
-   "name": "Headless Raw Shrimp 36/40 ct 4 lb Box",
-   "price": "$4.69 lb",
-   "sec": "M",
-   "kw": [
-    "shrimp"
-   ]
-  },
-  {
-   "name": "SK Imitation Crab Meat 2 lb pk or Whole Cleaned Tilapia",
-   "price": "$2.69 lb",
-   "sec": "M",
-   "kw": [
-    "tilapia"
-   ]
-  },
-  {
-   "name": "Joseph Farms Mozzarella, Monterey Jack Cheese Blocks or Shredded Cheese 2 lb",
-   "price": "$7.99",
+   "name": "Vital Farms Pasture Raised Large Eggs Grade A Dozen or Karoun String Cheese 13 oz Selected Varieties",
+   "price": "$4.99",
    "sec": "D",
    "kw": [
-    "mozzarella",
-    "monterey jack"
+    "string cheese",
+    "eggs"
    ]
   },
   {
-   "name": "Nanka Egg Roll Skin 24 oz, Finlandia Butter Unsalted 8 oz or Fresh n' Nova Hummus Dressings 12 oz Selected Varieties",
-   "price": "$3.99",
-   "sec": "D",
-   "kw": []
-  },
-  {
-   "name": "Sadaf Frozen Double Peeled Fava 14 oz or Nanka Wonton or Gyoza Skin 10 to 12 oz",
-   "price": "$1.99",
-   "sec": "D",
-   "kw": [
-    "fava"
-   ]
-  },
-  {
-   "name": "El Mexicano Queso Fresco Casero or Cremoso 10 oz, Crema Mexicana or Salvadorena 15 oz",
+   "name": "Cacique Ranchero Queso Fresco 10 oz, Cacique Crema Mexicana, or Crema Con Sal 15 oz",
    "price": "2 for $5",
    "sec": "D",
    "kw": [
@@ -157,7 +190,64 @@
    ]
   },
   {
-   "name": "Domestic Feta Cheese or Aiello Large Whole Black Low Salt Olives",
+   "name": "Karoun Labne 3 lb or Fresh n' Nova Hummus, Babaghannouj or Garlic Spread 16 oz",
+   "price": "$5.99",
+   "sec": "D",
+   "kw": [
+    "garlic"
+   ]
+  },
+  {
+   "name": "Joseph Farms Block Cheese Selected Varieties or Mozzarella Balls 16 oz or Tazah Halloumi Cheese 250 Grams",
+   "price": "$3.99",
+   "sec": "D",
+   "kw": [
+    "mozzarella"
+   ]
+  },
+  {
+   "name": "Aman Puff Pastry 21.16 oz or Manchester Farms Quail Eggs 4.5 oz",
+   "price": "$2.99",
+   "sec": "D",
+   "kw": [
+    "eggs"
+   ]
+  },
+  {
+   "name": "Daisy Sour Cream Regular or Light 16 oz or Daisy Sour Cream Dips Ranch or French Onion 16 oz",
+   "price": "2 for $5",
+   "sec": "D",
+   "kw": [
+    "onion"
+   ]
+  },
+  {
+   "name": "Montana Frozen Okra #1 or Double Peeled Fava Beans 14 oz or Joseph Farms Cream Cheese 8 oz",
+   "price": "$1.99",
+   "sec": "D",
+   "kw": [
+    "okra",
+    "fava"
+   ]
+  },
+  {
+   "name": "Montana Frozen Molokhia Minced 14 oz",
+   "price": "2 for $3",
+   "sec": "D",
+   "kw": [
+    "molokhia"
+   ]
+  },
+  {
+   "name": "Abali Homestyle, Original or Low Fat Plain Yogurt 64 oz",
+   "price": "$4.99",
+   "sec": "D",
+   "kw": [
+    "plain yogurt"
+   ]
+  },
+  {
+   "name": "Bulgarian Feta Cheese or Greek Imported Kalamata Olives",
    "price": "$3.49 lb",
    "sec": "D",
    "kw": [
@@ -165,11 +255,43 @@
    ]
   },
   {
-   "name": "El Mexicano Panela Cheese or Oaxaca String Cheese",
-   "price": "$4.49 lb",
+   "name": "Los Altos Queso Fresco or Sigma Fud Oaxaca Cheese",
+   "price": "$3.99 lb",
    "sec": "D",
    "kw": [
-    "string cheese"
+    "queso fresco"
+   ]
+  },
+  {
+   "name": "Principe Italian Mortadella With Pistachio or Belgioioso Italian Gorgonzola Cheese",
+   "price": "$5.99 lb",
+   "sec": "D",
+   "kw": [
+    "pistachio"
+   ]
+  },
+  {
+   "name": "Andy's Moscow Style Garlic Ham, Jennie-O Cajun or Cracked Pepper Turkey Breast",
+   "price": "$6.49 lb",
+   "sec": "D",
+   "kw": [
+    "garlic"
+   ]
+  },
+  {
+   "name": "Mikailian Mortadella with Garlic, without Garlic, Columbus Hot or Busseto Dry Salami",
+   "price": "$7.99 lb",
+   "sec": "D",
+   "kw": [
+    "garlic"
+   ]
+  },
+  {
+   "name": "Imported Italian Parma Prosciutto or Eureka Flat Beef Soujuk",
+   "price": "$16.99 lb",
+   "sec": "D",
+   "kw": [
+    "prosciutto"
    ]
   },
   {
@@ -181,35 +303,52 @@
    ]
   },
   {
-   "name": "Guerrero White Corn Tortillas 100 ct",
-   "price": "$3.99",
+   "name": "Guerrero Corn Tortillas White or Yellow 80 ct or Mission Estilo Casero 70 ct",
+   "price": "$2.99",
    "sec": "D",
    "kw": [
     "corn tortilla"
    ]
   },
   {
-   "name": "Brown Onions",
-   "price": "49¢ lb",
+   "name": "Pistachio Kernels or Pine Nuts",
+   "price": "$13.99 lb",
+   "sec": "D",
+   "kw": [
+    "pistachio"
+   ]
+  },
+  {
+   "name": "Murcott or Satsuma Tangerines",
+   "price": "99¢ lb (grown in California)",
+   "sec": "P",
+   "kw": [
+    "tangerine",
+    "satsuma"
+   ]
+  },
+  {
+   "name": "Green Onions",
+   "price": "5 for 99¢",
    "sec": "P",
    "kw": [
     "onion"
    ]
   },
   {
-   "name": "Green Cabbage",
+   "name": "Zucchini Squash or Red Onions",
    "price": "69¢ lb",
    "sec": "P",
    "kw": [
-    "cabbage"
+    "onion"
    ]
   },
   {
-   "name": "Mushroom 8 oz Pkg",
+   "name": "Garlic 5 ct Pkg",
    "price": "2 for $3",
    "sec": "P",
    "kw": [
-    "mushroom"
+    "garlic"
    ]
   }
  ]

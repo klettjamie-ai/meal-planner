@@ -2,63 +2,28 @@
  "store": "heb-austin",
  "name": "H-E-B Mueller",
  "city": "",
- "validFrom": "2026-12-16",
- "validTo": "2026-12-24",
- "source": "https://backflipp.wishabi.com/flipp/flyers/8278653?locale=en-us",
- "fetched": "2026-12-18",
- "updated": "2026-12-18T17:26:11Z",
+ "validFrom": "2026-12-25",
+ "validTo": "2026-12-31",
+ "source": "https://backflipp.wishabi.com/flipp/flyers/8284044?locale=en-us",
+ "fetched": "2026-12-25",
+ "updated": "2026-12-25T17:22:33Z",
  "items": [
   {
-   "name": "Yellow Onions or H-E-B Texas Roots Russet Potatoes",
-   "price": "$1.47 ea",
-   "sec": "P",
-   "kw": [
-    "onion",
-    "=potato"
-   ]
-  },
-  {
-   "name": "Apples (sold by the lb.) or Jumbo Pineapple (sold by ea.)",
-   "price": "$0.97",
-   "sec": "P",
-   "kw": [
-    "=apple",
-    "pineapple"
-   ]
-  },
-  {
-   "name": "H-E-B Navel Oranges, 4 lb bag",
-   "price": "$2.97 ea",
-   "sec": "P",
-   "kw": [
-    "orange"
-   ]
-  },
-  {
-   "name": "Brussels Sprouts 1 lb bag (sold by ea.) or Green Beans (sold by the lb.)",
-   "price": "$1.47",
-   "sec": "P",
-   "kw": [
-    "brussels",
-    "green bean"
-   ]
-  },
-  {
-   "name": "Hill Country Fare Chicken Drumsticks or Thighs, value pack",
-   "price": "99¢ lb",
+   "name": "Jumbo Raw White Shrimp, EZ Peel, 16-20 ct per pound",
+   "price": "$6.97 lb",
    "sec": "M",
    "kw": [
-    "drumstick",
-    "chicken thigh"
+    "shrimp"
    ]
   },
   {
-   "name": "Boston Butt Pork Roast, bone-in",
-   "price": "$1.49 lb",
+   "name": "H-E-B 80% Lean Ground Chuck Beef",
+   "price": "$4.99 ea",
    "sec": "M",
    "kw": [
-    "boston butt",
-    "pork roast"
+    "ground chuck",
+    "ground beef",
+    "chuck"
    ]
   },
   {
@@ -70,27 +35,64 @@
    ]
   },
   {
-   "name": "Jumbo Raw White Shrimp, 16-20 ct per pound",
-   "price": "$6.97 lb",
-   "sec": "M",
+   "name": "Cara Cara Navel Oranges (sold by the lb.) or Avocados (sold by ea.)",
+   "price": "97¢",
+   "sec": "P",
    "kw": [
-    "shrimp"
+    "orange",
+    "avocado"
    ]
   },
   {
-   "name": "Beef Ribeye Roast, bone-in, USDA Choice",
-   "price": "$9.99 lb",
-   "sec": "M",
+   "name": "Fresh Drinkable Young Coconut Water or H-E-B Honeycrisp Apple Slices",
+   "price": "$2.97 ea",
+   "sec": "P",
    "kw": [
-    "ribeye"
+    "apple",
+    "coconut"
    ]
   },
   {
-   "name": "H-E-B Prime 1 Beef Ribeye Roast, USDA Prime, or Natural Angus Beef Ribeye Roast",
-   "price": "$17.99 lb",
+   "name": "Green Cabbage",
+   "price": "2 lbs for $1",
+   "sec": "P",
+   "kw": [
+    "cabbage"
+   ]
+  },
+  {
+   "name": "H-E-B Organics Yellow Onions, 2 lb bag",
+   "price": "$2.97 ea",
+   "sec": "P",
+   "kw": [
+    "onion"
+   ]
+  },
+  {
+   "name": "Pork Baby Back Ribs or St. Louis Style Pork Spareribs, sold in the bag",
+   "price": "$2.79 lb",
    "sec": "M",
    "kw": [
-    "ribeye"
+    "pork rib",
+    "baby back",
+    "sparerib",
+    "ribs"
+   ]
+  },
+  {
+   "name": "H-E-B Creamy Creations Ice Cream or Sherbet, 1/2 gallon (with yellow coupon)",
+   "price": "$4.98 ea",
+   "sec": "F",
+   "kw": [
+    "ice cream"
+   ]
+  },
+  {
+   "name": "H-E-B Natural Sliced Cheese, 8 oz (with yellow coupon)",
+   "price": "2 for $5",
+   "sec": "D",
+   "kw": [
+    "cheese"
    ]
   }
  ]
